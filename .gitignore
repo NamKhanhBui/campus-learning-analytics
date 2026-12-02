@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment & local data
+.env
+data/raw/*
+!data/raw/.gitkeep
+data/clean/events/*
+!data/clean/events/.gitkeep
+data/aggregated/*
+!data/aggregated/.gitkeep
+data/quarantine/*
+!data/quarantine/.gitkeep
+data/reference/*
+!data/reference/.gitkeep

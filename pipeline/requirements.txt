@@ -1,0 +1,6 @@
+duckdb>=1.1.0
+pyarrow>=18.0.0
+orjson>=3.10.0
+psutil>=6.0.0
+filelock>=3.16.0
+tzdata>=2024.1

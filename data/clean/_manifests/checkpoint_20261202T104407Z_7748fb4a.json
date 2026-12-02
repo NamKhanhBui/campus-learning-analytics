@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202T104407Z_7748fb4a",
+  "status": "COMPLETED",
+  "checksum_sha256": "004f0df7f9e70e7117b345b9d54bb15a7f6678abe67888e8b148e10934fc6382",
+  "chunk_size": 50000,
+  "last_completed_chunk": 1,
+  "total_received": 200,
+  "valid_clean": 200,
+  "duplicate_ignored": 0,
+  "conflict_quarantined": 0,
+  "invalid_quarantined": 0,
+  "quarantine_offset": 0,
+  "partitions_touched": [
+    "2026-11-30"
+  ],
+  "active_partitions_touched": [
+    "2026-11-30"
+  ],
+  "backfill_events_count": 0,
+  "updated_at_utc": "2026-12-02T10:44:09Z"
+}

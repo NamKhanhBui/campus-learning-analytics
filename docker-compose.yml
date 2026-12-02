@@ -1,0 +1,107 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cla-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-campus_lms}
+      POSTGRES_USER: ${POSTGRES_USER:-cla_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cla_secret_2026}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cla_user} -d ${POSTGRES_DB:-campus_lms}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  lms-api:
+    build:
+      context: .
+      dockerfile: apps/lms-api/Dockerfile
+    container_name: cla-lms-api
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-cla_user}:${POSTGRES_PASSWORD:-cla_secret_2026}@postgres:5432/${POSTGRES_DB:-campus_lms}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-secret-change-in-production-min-32-bytes}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  lms-web:
+    build:
+      context: .
+      dockerfile: apps/lms-web/Dockerfile
+      args:
+        NEXT_PUBLIC_LMS_API_URL: ${NEXT_PUBLIC_LMS_API_URL:-http://localhost:8000/api/v1}
+    container_name: cla-lms-web
+    ports:
+      - "3000:3000"
+    depends_on:
+      lms-api:
+        condition: service_healthy
+
+  pipeline-worker:
+    build:
+      context: .
+      dockerfile: pipeline/Dockerfile
+    container_name: cla-pipeline-worker
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-cla_user}:${POSTGRES_PASSWORD:-cla_secret_2026}@postgres:5432/${POSTGRES_DB:-campus_lms}
+      DATA_DIR: /app/data
+      DUCKDB_TEMP_DIR: /app/data/aggregated/_tmp_duckdb
+      PIPELINE_POLL_SECONDS: ${PIPELINE_POLL_SECONDS:-15}
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      lms-api:
+        condition: service_healthy
+
+  analytics-api:
+    build:
+      context: .
+      dockerfile: apps/analytics-api/Dockerfile
+    container_name: cla-analytics-api
+    environment:
+      DATA_DIR: /app/data
+      DUCKDB_MAX_MEMORY: 8GB
+      DUCKDB_TEMP_DIR: /app/data/aggregated/_tmp_duckdb
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-secret-change-in-production-min-32-bytes}
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      pipeline-worker:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  analytics-web:
+    build:
+      context: .
+      dockerfile: apps/analytics-web/Dockerfile
+      args:
+        NEXT_PUBLIC_ANALYTICS_API_URL: ${NEXT_PUBLIC_ANALYTICS_API_URL:-http://localhost:8001/api/v1}
+        NEXT_PUBLIC_LMS_API_URL: ${NEXT_PUBLIC_LMS_API_URL:-http://localhost:8000/api/v1}
+    container_name: cla-analytics-web
+    ports:
+      - "3001:3001"
+    depends_on:
+      analytics-api:
+        condition: service_healthy
+
+volumes:
+  pg_data:

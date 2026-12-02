@@ -1,0 +1,19 @@
+[project]
+name = "campus-lms-api"
+version = "0.1.0"
+description = "Campus Learning Analytics - LMS OLTP FastAPI Backend"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "asyncpg>=0.30.0",
+    "argon2-cffi>=23.1.0",
+    "pyjwt>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "email-validator>=2.2.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["../../tests"]

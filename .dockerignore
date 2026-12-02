@@ -1,0 +1,14 @@
+.git
+.venv
+.pytest_cache
+__pycache__
+*.pyc
+node_modules
+.next
+data/raw
+data/clean
+data/aggregated
+data/quarantine
+data/reference/*.parquet
+data_bench_*
+.bench_*

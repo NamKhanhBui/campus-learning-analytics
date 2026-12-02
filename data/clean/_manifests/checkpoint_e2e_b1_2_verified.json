@@ -1,0 +1,17 @@
+{
+  "batch_id": "e2e_b1_2_verified",
+  "status": "COMPLETED",
+  "checksum_sha256": "3f20cd7b457a11c06e76f7eb315ec9fd650d3a1f82a8e3131395dc82094d7922",
+  "chunk_size": 50000,
+  "last_completed_chunk": 1,
+  "total_received": 6,
+  "valid_clean": 0,
+  "duplicate_ignored": 0,
+  "conflict_quarantined": 0,
+  "invalid_quarantined": 6,
+  "quarantine_offset": 3978,
+  "partitions_touched": [],
+  "active_partitions_touched": [],
+  "backfill_events_count": 0,
+  "updated_at_utc": "2026-12-02T10:44:12Z"
+}
