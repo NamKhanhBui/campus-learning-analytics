@@ -42,7 +42,7 @@ export function TabsList({ className, ...props }: React.HTMLAttributes<HTMLDivEl
     <div
       role="tablist"
       className={cn(
-        "inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-1",
+        "inline-flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto overscroll-x-contain rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-1",
         className
       )}
       {...props}
@@ -69,7 +69,7 @@ export function TabsTrigger({
       aria-selected={active}
       onClick={() => ctx.onChange(value)}
       className={cn(
-        "rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
+        "shrink-0 cursor-pointer whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]",
         active
           ? "bg-[#1E3A8A] text-white"
           : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]",

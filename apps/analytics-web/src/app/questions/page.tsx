@@ -11,6 +11,7 @@ import {
   CardHeader,
   CardTitle,
   EmptyState,
+  PageHeader,
   Skeleton,
 } from "@/components/ui/primitives";
 
@@ -45,13 +46,11 @@ export default function QuestionsAnalyticsPage() {
 
   return (
     <AnalyticsShell title="Đánh giá & Ngân hàng câu hỏi">
-      <div className="mx-auto max-w-7xl space-y-5">
-        <div>
-          <h1 className="text-lg font-semibold text-[#0F172A]">Đánh giá & Ngân hàng câu hỏi</h1>
-          <p className="mt-0.5 text-xs text-[#64748B]">
-            Xếp hạng câu hỏi theo tỷ lệ trả lời sai, luôn đi kèm tổng lượt trả lời và số học sinh trả lời để tránh kết luận sai khi cỡ mẫu nhỏ.
-          </p>
-        </div>
+      <div className="mx-auto max-w-7xl space-y-6">
+        <PageHeader
+          title="Đánh giá & Ngân hàng câu hỏi"
+          description="Xếp hạng câu hỏi theo tỷ lệ trả lời sai, luôn đi kèm tổng lượt trả lời và số học sinh trả lời để tránh kết luận sai khi cỡ mẫu nhỏ."
+        />
 
         {error ? (
           <div role="alert" className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs text-[#B91C1C]">
@@ -61,7 +60,7 @@ export default function QuestionsAnalyticsPage() {
 
         {loading ? (
           <Card>
-            <CardContent className="space-y-2 p-4">
+            <CardContent className="space-y-2">
               {Array.from({ length: 6 }).map((_, idx) => (
                 <Skeleton key={idx} className="h-10 w-full" />
               ))}
@@ -75,23 +74,23 @@ export default function QuestionsAnalyticsPage() {
               <CardTitle>Bảng xếp hạng Tỷ lệ trả lời sai theo Câu hỏi</CardTitle>
               <span className="font-mono-num text-xs text-[#64748B]">{items.length} câu hỏi</span>
             </CardHeader>
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto overscroll-x-contain">
               <table className="w-full border-collapse text-left text-sm">
-                <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold uppercase tracking-wide text-[#475569]">
+                <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold text-[#475569]">
                   <tr>
-                    <th className="px-4 py-2.5">Mã câu hỏi</th>
-                    <th className="px-4 py-2.5">Môn học</th>
-                    <th className="px-4 py-2.5">Bài kiểm tra</th>
-                    <th className="px-4 py-2.5 text-right">Tổng lượt trả lời</th>
-                    <th className="px-4 py-2.5 text-right">Số học sinh trả lời</th>
-                    <th className="px-4 py-2.5 text-right">Lượt sai</th>
-                    <th className="px-4 py-2.5 text-right">Tỷ lệ sai (%)</th>
-                    <th className="px-4 py-2.5">Đánh giá mẫu</th>
+                    <th scope="col" className="whitespace-nowrap px-4 py-2.5">Mã câu hỏi</th>
+                    <th scope="col" className="whitespace-nowrap px-4 py-2.5">Môn học</th>
+                    <th scope="col" className="whitespace-nowrap px-4 py-2.5">Bài kiểm tra</th>
+                    <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Tổng lượt trả lời</th>
+                    <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Số học sinh trả lời</th>
+                    <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Lượt sai</th>
+                    <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Tỷ lệ sai (%)</th>
+                    <th scope="col" className="whitespace-nowrap px-4 py-2.5">Đánh giá mẫu</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E2E8F0]">
                   {items.map((row) => (
-                    <tr key={row.question_id} className="hover:bg-[#FAFAFA]">
+                    <tr key={row.question_id} className="transition-colors hover:bg-[#F8FAFC]">
                       <td className="px-4 py-2.5 font-mono-num text-xs font-semibold text-[#1E3A8A]">
                         {row.question_id}
                       </td>

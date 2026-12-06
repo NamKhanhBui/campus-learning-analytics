@@ -180,7 +180,7 @@ export function VideoCheckpointPanel({
                 className="font-mono-num"
               />
             </div>
-            <label className="mt-5 flex items-center gap-2 text-xs text-[#0F172A]">
+            <label className="mt-1 flex items-center gap-2 text-xs text-[#0F172A] sm:mt-5">
               <input
                 type="checkbox"
                 checked={isRequired}

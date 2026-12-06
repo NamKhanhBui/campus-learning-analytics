@@ -93,6 +93,15 @@ export function AppShell({
     });
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setMobileOpen(false);
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileOpen]);
+
   const navItems = portal === "instructor" ? INSTRUCTOR_NAV : STUDENT_NAV;
   const homeHref = portal === "instructor" ? "/instructor/curriculum" : "/student/courses";
 
@@ -116,9 +125,9 @@ export function AppShell({
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAFAFA] text-[#0F172A]">
+    <div className="flex min-h-dvh flex-col bg-[#FAFAFA] text-[#0F172A]">
       {/* Modern Horizontal Top Navigation Bar */}
-      <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-[#FFFFFF]/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-[#FFFFFF]/95 shadow-[0_1px_2px_rgba(15,23,42,0.04)] backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 lg:px-6">
           {/* Brand Logo (Stylized NK + NK LEARNING) & Primary Horizontal Menu */}
           <div className="flex min-w-0 flex-1 items-center gap-4 xl:gap-6">
@@ -139,7 +148,7 @@ export function AppShell({
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors duration-150 xl:gap-2 xl:px-3.5 xl:py-2",
+                      "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.96] xl:gap-2 xl:px-3.5 xl:py-2",
                       active
                         ? "border-[#1E3A8A] bg-[#1E3A8A] text-white"
                         : "border-transparent text-[#475569] hover:border-[#E2E8F0] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
@@ -186,13 +195,13 @@ export function AppShell({
                 aria-haspopup="dialog"
                 aria-expanded={profileOpen}
                 aria-label="Xem thông tin tài khoản"
-                className="hidden shrink-0 cursor-pointer items-center gap-2 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-right transition-colors hover:border-[#1E3A8A] hover:bg-[#EFF6FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] sm:flex"
+                className="hidden shrink-0 cursor-pointer items-center gap-2 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-right transition-[background-color,border-color,transform] duration-150 ease-out hover:border-[#1E3A8A] hover:bg-[#EFF6FF] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] sm:flex"
               >
                 <div className="min-w-0">
                   <p className="max-w-[150px] truncate text-xs font-semibold text-[#0F172A]">
                     {user.full_name}
                   </p>
-                  <p className="max-w-[150px] truncate font-mono-num text-[10px] text-[#64748B]">
+                  <p className="max-w-[150px] truncate font-mono-num text-[11px] text-[#64748B]">
                     {portal === "instructor" ? "Giáo viên" : "Học sinh"}
                   </p>
                 </div>
@@ -213,8 +222,9 @@ export function AppShell({
             <button
               type="button"
               aria-label="Mở menu điều hướng"
+              aria-expanded={mobileOpen}
               onClick={() => setMobileOpen(true)}
-              className="shrink-0 rounded-md border border-[#E2E8F0] p-1.5 text-[#475569] hover:bg-[#F8FAFC] lg:hidden"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#E2E8F0] text-[#475569] transition-[background-color,border-color,transform] duration-150 ease-out hover:bg-[#F8FAFC] active:scale-[0.96] lg:hidden"
             >
               <Menu className="h-4 w-4" strokeWidth={1.5} />
             </button>
@@ -254,8 +264,8 @@ export function AppShell({
                 );
               })}
             </nav>
-            <span className="hidden font-mono-num text-[11px] text-[#64748B] sm:inline">
-              {portal === "instructor" ? "NK LEARNING · Quản trị Giảng dạy" : "NK LEARNING · Khối 10 · 11 · 12"}
+            <span className="hidden font-mono-num text-xs text-[#64748B] sm:inline">
+              {portal === "instructor" ? "NK LEARNING — Quản trị Giảng dạy" : "NK LEARNING — Khối 10, 11, 12"}
             </span>
           </div>
         </div>
@@ -263,9 +273,9 @@ export function AppShell({
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen ? (
-        <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true" aria-label="Menu điều hướng">
           <div className="fixed inset-0 bg-[#0F172A]/30" onClick={() => setMobileOpen(false)} />
-          <div className="relative z-10 flex w-[270px] flex-col border-r border-[#E2E8F0] bg-[#FFFFFF] p-4">
+          <div className="relative z-10 flex w-[min(280px,85vw)] flex-col overflow-y-auto overscroll-contain border-r border-[#E2E8F0] bg-[#FFFFFF] p-4">
             <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
               <NkBrandLogo compact />
               <button
@@ -312,8 +322,8 @@ export function AppShell({
                 >
                   <div className="min-w-0">
                     <p className="truncate font-semibold text-[#0F172A]">{user.full_name}</p>
-                    <p className="font-mono-num text-[10px] text-[#64748B]">
-                      {portal === "instructor" ? "Giáo viên · Xem hồ sơ" : "Học sinh · Xem hồ sơ"}
+                    <p className="font-mono-num text-xs text-[#64748B]">
+                      {portal === "instructor" ? "Giáo viên — Xem hồ sơ" : "Học sinh — Xem hồ sơ"}
                     </p>
                   </div>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#64748B]" strokeWidth={1.5} aria-hidden="true" />
@@ -329,7 +339,7 @@ export function AppShell({
       ) : null}
 
       {/* Main Workspace */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 lg:px-6">{children}</main>
+      <main className="mx-auto w-full min-w-0 max-w-7xl flex-1 px-4 py-6 lg:px-6">{children}</main>
 
       {/* Modern Informative Site Footer */}
       <footer className="mt-auto border-t border-[#E2E8F0] bg-[#FFFFFF] text-xs text-[#475569]">

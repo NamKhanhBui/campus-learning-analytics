@@ -11,6 +11,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PageHeader } from "@/components/ui/page-header";
 import { EmptyState, Skeleton } from "@/components/ui/skeleton";
 
 interface MockExamListItem {
@@ -114,24 +115,26 @@ export default function StudentMockExamsLobbyPage() {
         { label: "Luyện thi" },
       ]}
     >
-      <div className="mx-auto max-w-6xl space-y-5">
-        <Card>
-          <CardHeader className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <CardTitle>Luyện thi Trực tuyến (Khối 10 · 11 · 12)</CardTitle>
-              <p className="mt-0.5 text-xs text-[#64748B]">
-                Hỗ trợ Kiểm tra Giữa kỳ, Học kỳ cho cả 3 khối và Đề thi thử THPT Quốc gia 2025 cho Khối 12 (QĐ 764/QĐ-BGDĐT).
-              </p>
-            </div>
+      <div className="mx-auto max-w-7xl space-y-6">
+        <PageHeader
+          title="Luyện thi Trực tuyến THPT"
+          description="Kiểm tra Giữa kỳ, Học kỳ cho Khối 10, 11, 12 và Đề thi thử THPT Quốc gia 2025 chuẩn Quyết định 764/QĐ-BGDĐT."
+          actions={
             <Badge variant="navy">
               <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
               <span>Giám sát Toàn màn hình</span>
             </Badge>
+          }
+        />
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Bộ lọc kỳ thi</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             {/* Filter pills */}
             <div className="flex flex-wrap items-center gap-4">
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lọc theo khối lớp">
                 <span className="text-xs font-medium text-[#475569]">Khối lớp:</span>
                 {[
                   { id: "", label: "Tất cả" },
@@ -142,6 +145,7 @@ export default function StudentMockExamsLobbyPage() {
                   <button
                     key={g.id || "all-g"}
                     type="button"
+                    aria-pressed={gradeLevel === g.id}
                     onClick={() => {
                       setGradeLevel(g.id);
                       if (g.id !== "12" && g.id !== "" && examType === "thpt_qg_2025") {
@@ -150,8 +154,8 @@ export default function StudentMockExamsLobbyPage() {
                     }}
                     className={
                       gradeLevel === g.id
-                        ? "rounded-md border border-[#1E3A8A] bg-[#1E3A8A] px-3 py-1.5 text-xs font-medium text-white"
-                        : "rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#475569] hover:bg-[#F8FAFC]"
+                        ? "min-h-[34px] rounded-md border border-[#1E3A8A] bg-[#1E3A8A] px-3 py-1.5 text-xs font-medium text-white transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.96]"
+                        : "min-h-[34px] rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#475569] transition-[background-color,border-color,color,transform] duration-150 ease-out hover:bg-[#F8FAFC] active:scale-[0.96]"
                     }
                   >
                     {g.label}
@@ -159,7 +163,7 @@ export default function StudentMockExamsLobbyPage() {
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lọc theo loại kỳ thi">
                 <span className="text-xs font-medium text-[#475569]">Kỳ thi:</span>
                 {[
                   { id: "", label: "Tất cả" },
@@ -170,14 +174,15 @@ export default function StudentMockExamsLobbyPage() {
                   <button
                     key={et.id || "all-t"}
                     type="button"
+                    aria-pressed={examType === et.id}
                     onClick={() => {
                       setExamType(et.id);
                       if (et.id === "thpt_qg_2025") setGradeLevel("12");
                     }}
                     className={
                       examType === et.id
-                        ? "rounded-md border border-[#1E3A8A] bg-[#EFF6FF] px-3 py-1.5 text-xs font-medium text-[#1E3A8A]"
-                        : "rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#475569] hover:bg-[#F8FAFC]"
+                        ? "min-h-[34px] rounded-md border border-[#1E3A8A] bg-[#EFF6FF] px-3 py-1.5 text-xs font-medium text-[#1E3A8A] transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.96]"
+                        : "min-h-[34px] rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#475569] transition-[background-color,border-color,color,transform] duration-150 ease-out hover:bg-[#F8FAFC] active:scale-[0.96]"
                     }
                   >
                     {et.label}
@@ -187,7 +192,7 @@ export default function StudentMockExamsLobbyPage() {
             </div>
 
             {error ? (
-              <div className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-xs text-[#B91C1C]">
+              <div role="alert" className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-xs text-[#B91C1C]">
                 {error}
               </div>
             ) : null}
@@ -227,7 +232,7 @@ export default function StudentMockExamsLobbyPage() {
                 <span>Tôi đã đọc quy chế và đồng ý bật giám sát chống gian lận khi vào phòng thi.</span>
               </label>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Button
                   type="button"
                   disabled={!agreedRules || starting}
@@ -269,7 +274,7 @@ export default function StudentMockExamsLobbyPage() {
               const typeMeta = EXAM_TYPE_META[ex.exam_type];
               return (
                 <Card key={ex.exam_id} className="flex flex-col justify-between">
-                  <CardContent className="space-y-3 pt-5">
+                  <CardContent className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
                       <Badge variant="neutral" className="font-mono-num">
                         Lớp {ex.grade_level} · {ex.course_id}
@@ -279,18 +284,18 @@ export default function StudentMockExamsLobbyPage() {
 
                     <h2 className="text-sm font-semibold leading-snug text-[#0F172A]">{ex.title}</h2>
 
-                    <div className="grid grid-cols-2 gap-2 rounded-md border border-[#E2E8F0] bg-[#FAFAFA] p-2.5 text-xs">
+                    <div className="grid grid-cols-1 gap-2 rounded-md border border-[#E2E8F0] bg-[#FAFAFA] p-2.5 text-xs sm:grid-cols-2">
                       <div className="flex items-center gap-1.5 text-[#475569]">
-                        <Clock className="h-3.5 w-3.5 text-[#1E3A8A]" strokeWidth={1.5} />
+                        <Clock className="h-3.5 w-3.5 shrink-0 text-[#1E3A8A]" strokeWidth={1.5} aria-hidden="true" />
                         <span className="font-mono-num">{ex.duration_minutes} phút</span>
                       </div>
                       <div className="flex items-center gap-1.5 text-[#475569]">
-                        <Award className="h-3.5 w-3.5 text-[#047857]" strokeWidth={1.5} />
+                        <Award className="h-3.5 w-3.5 shrink-0 text-[#047857]" strokeWidth={1.5} aria-hidden="true" />
                         <span className="font-mono-num">
                           {ex.best_score !== null ? `Cao nhất: ${ex.best_score.toFixed(2)}` : "Chưa thi"}
                         </span>
                       </div>
-                      <div className="col-span-2 font-mono-num text-[11px] text-[#64748B]">
+                      <div className="font-mono-num text-[11px] text-[#64748B] sm:col-span-2">
                         Cấu trúc: P.I ({ex.part1_count}) · P.II ({ex.part2_count}) · P.III ({ex.part3_count}) · Ngưỡng vi phạm: {ex.max_violations}
                       </div>
                     </div>

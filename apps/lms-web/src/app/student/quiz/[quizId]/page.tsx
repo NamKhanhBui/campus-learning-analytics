@@ -154,35 +154,35 @@ function StudentQuizContent({ quizId }: { quizId: string }) {
     : 0;
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#0F172A]">
+    <div className="min-h-dvh bg-[#FAFAFA] text-[#0F172A]">
       {/* Fixed Topbar with Monospace Countdown Timer */}
-      <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-[#FFFFFF]">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 lg:px-6">
-          <div className="flex min-w-0 items-center gap-3">
+      <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-[#FFFFFF] shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+        <div className="mx-auto flex min-h-14 max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 lg:px-6">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
             <Link
               href={
                 versionId
                   ? `/student/learn/${encodeURIComponent(versionId)}?enrollmentId=${encodeURIComponent(enrollmentId)}`
                   : "/student/courses"
               }
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-medium text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+              className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-md border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-medium text-[#475569] transition-[background-color,color,transform] duration-150 ease-out hover:bg-[#F8FAFC] hover:text-[#0F172A] active:scale-[0.96]"
             >
               <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-              <span>Quay lại</span>
+              <span className="hidden sm:inline">Quay lại</span>
             </Link>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-[#0F172A]">
-                {quiz ? quiz.title : "Đang tải đề kiểm tra..."}
-              </p>
+              <h1 className="truncate text-base font-bold leading-snug tracking-[-0.015em] text-[#0F172A] sm:text-lg">
+                {quiz ? quiz.title : "Đang tải đề kiểm tra…"}
+              </h1>
               {quiz ? (
-                <p className="font-mono-num text-[11px] text-[#64748B]">
-                  {answeredCount}/{quiz.questions.length} câu đã chọn · Lượt {quiz.attempts_used + 1}/{quiz.max_attempts}
+                <p className="font-mono-num text-xs text-[#64748B]">
+                  {answeredCount}/{quiz.questions.length} câu đã chọn — Lượt {quiz.attempts_used + 1}/{quiz.max_attempts}
                 </p>
               ) : null}
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <div
               className={cn(
                 "flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-mono-num text-sm font-semibold",
@@ -233,7 +233,7 @@ function StudentQuizContent({ quizId }: { quizId: string }) {
                   Đang ngoại tuyến: bài làm và các sự kiện kiểm tra đã được lưu vào hàng đợi và sẽ tự động đồng bộ khi có mạng.
                 </div>
               ) : (
-                <div className="flex items-center justify-between rounded-md border border-[#E2E8F0] bg-[#FAFAFA] p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#E2E8F0] bg-[#FAFAFA] p-4">
                   <div>
                     <p className="text-xs text-[#64748B]">Điểm số đạt được</p>
                     <p className="mt-1 font-mono-num text-2xl font-semibold text-[#0F172A]">

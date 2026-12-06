@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
+import { PageHeader } from "@/components/ui/page-header";
 import { EmptyState, Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { apiFetch } from "@/lib/api-client";
@@ -51,7 +52,7 @@ function renderCategoryBadge(category: InstructorGradebookItem["category"], labe
 
 function scoreColorClass(score: number | null): string {
   if (score === null) return "text-[#64748B]";
-  if (score >= 8) return "text-[#15803D]";
+  if (score >= 8) return "text-[#047857]";
   if (score >= 5) return "text-[#1E3A8A]";
   return "text-[#B91C1C]";
 }
@@ -155,101 +156,99 @@ export default function InstructorGradesPage() {
         { label: "Bảng điểm Học sinh" },
       ]}
     >
-      <div className="space-y-6">
+      <div className="mx-auto max-w-7xl space-y-6">
         {/* Header & Live Refresh Controls */}
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h1 className="text-xl font-bold text-[#0F172A]">Bảng điểm Luyện tập &amp; Bài thi Học sinh</h1>
-            <p className="mt-1 text-sm text-[#475569]">
-              Theo dõi trực tiếp kết quả Luyện tập, Luyện thi THPT QG / Giữa kỳ / Cuối kỳ và Kiểm tra bài học ngay khi học sinh hoàn thành.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <label className="flex cursor-pointer items-center gap-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-xs text-[#475569]">
-              <input
-                type="checkbox"
-                checked={autoRefresh}
-                onChange={(e) => setAutoRefresh(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-[#CBD5E1] accent-[#1E3A8A]"
-              />
-              <span>Tự động cập nhật (15 giây)</span>
-            </label>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => void loadGradebook(true)}
-              disabled={refreshing}
-            >
-              <RefreshCw
-                className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
-                strokeWidth={1.5}
-              />
-              <span>Làm mới ngay</span>
-            </Button>
-          </div>
-        </div>
+        <PageHeader
+          title="Bảng điểm Luyện tập & Bài thi Học sinh"
+          description="Theo dõi trực tiếp kết quả Luyện tập, Luyện thi THPT QG / Giữa kỳ / Cuối kỳ và Kiểm tra bài học ngay khi học sinh hoàn thành."
+          actions={
+            <>
+              <label className="flex cursor-pointer items-center gap-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-xs text-[#475569]">
+                <input
+                  type="checkbox"
+                  checked={autoRefresh}
+                  onChange={(e) => setAutoRefresh(e.target.checked)}
+                  className="h-3.5 w-3.5 rounded border-[#CBD5E1] accent-[#1E3A8A]"
+                />
+                <span>Tự động cập nhật (15 giây)</span>
+              </label>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => void loadGradebook(true)}
+                disabled={refreshing}
+              >
+                <RefreshCw
+                  className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
+                  strokeWidth={1.5}
+                />
+                <span>Làm mới ngay</span>
+              </Button>
+            </>
+          }
+        />
 
         {/* Summary KPI Strip */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Card>
-            <CardContent className="flex items-center justify-between pt-5">
-              <div>
+            <CardContent className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
                 <p className="text-xs font-medium text-[#64748B]">Tổng lượt làm bài</p>
                 <p className="mt-1 font-mono-num text-2xl font-bold text-[#0F172A]">
                   {summary.total_records}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#64748B]">
-                  {lastSyncedLabel ? `Đồng bộ lúc ${lastSyncedLabel}` : "Đang đồng bộ..."}
+                <p className="mt-0.5 text-xs text-[#64748B]">
+                  {lastSyncedLabel ? `Đồng bộ lúc ${lastSyncedLabel}` : "Đang đồng bộ…"}
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E2E8F0] bg-[#F8FAFC] text-[#1E3A8A]">
-                <FileText className="h-5 w-5" strokeWidth={1.5} />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#BFDBFE] bg-[#EFF6FF] text-[#1E3A8A]">
+                <FileText className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
               </div>
             </CardContent>
           </Card>
 
           <Card>
-            <CardContent className="flex items-center justify-between pt-5">
-              <div>
+            <CardContent className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
                 <p className="text-xs font-medium text-[#64748B]">Điểm TB Luyện tập</p>
                 <p className="mt-1 font-mono-num text-2xl font-bold text-[#1E3A8A]">
                   {summary.avg_practice_score_10 !== null
                     ? `${summary.avg_practice_score_10.toFixed(2)}/10`
                     : "—"}
                 </p>
-                <p className="mt-0.5 font-mono-num text-[11px] text-[#64748B]">
+                <p className="mt-0.5 font-mono-num text-xs text-[#64748B]">
                   {summary.practice_count} phiên luyện tập
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E2E8F0] bg-[#F8FAFC] text-[#1E3A8A]">
-                <CheckCircle2 className="h-5 w-5" strokeWidth={1.5} />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#BFDBFE] bg-[#EFF6FF] text-[#1E3A8A]">
+                <CheckCircle2 className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
               </div>
             </CardContent>
           </Card>
 
           <Card>
-            <CardContent className="flex items-center justify-between pt-5">
-              <div>
+            <CardContent className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
                 <p className="text-xs font-medium text-[#64748B]">Điểm TB Thi &amp; Kiểm tra</p>
-                <p className="mt-1 font-mono-num text-2xl font-bold text-[#15803D]">
+                <p className="mt-1 font-mono-num text-2xl font-bold text-[#047857]">
                   {summary.avg_exam_score_10 !== null
                     ? `${summary.avg_exam_score_10.toFixed(2)}/10`
                     : "—"}
                 </p>
-                <p className="mt-0.5 font-mono-num text-[11px] text-[#64748B]">
+                <p className="mt-0.5 font-mono-num text-xs text-[#64748B]">
                   {summary.exam_count} lượt thi / quiz
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E2E8F0] bg-[#F8FAFC] text-[#15803D]">
-                <Award className="h-5 w-5" strokeWidth={1.5} />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]">
+                <Award className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
               </div>
             </CardContent>
           </Card>
 
           <Card>
-            <CardContent className="flex items-center justify-between pt-5">
-              <div>
+            <CardContent className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
                 <p className="text-xs font-medium text-[#64748B]">Bài cần chú ý / Vi phạm</p>
                 <p
                   className={`mt-1 font-mono-num text-2xl font-bold ${
@@ -258,12 +257,12 @@ export default function InstructorGradesPage() {
                 >
                   {summary.violation_or_flagged_count}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#64748B]">
+                <p className="mt-0.5 text-xs text-[#64748B]">
                   Hết giờ hoặc cảnh báo quy chế
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E2E8F0] bg-[#F8FAFC] text-[#B91C1C]">
-                <ShieldAlert className="h-5 w-5" strokeWidth={1.5} />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]">
+                <ShieldAlert className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
               </div>
             </CardContent>
           </Card>
@@ -330,15 +329,16 @@ export default function InstructorGradesPage() {
               <label className="mb-1 block text-xs font-medium text-[#475569]">Tìm học sinh / Đề bài</label>
               <div className="relative">
                 <Search
-                  className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-[#64748B]"
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
                   strokeWidth={1.5}
+                  aria-hidden="true"
                 />
                 <Input
                   aria-label="Tìm kiếm trong bảng điểm"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Tên HS, MSSV, lớp, đề thi..."
-                  className="pl-8"
+                  placeholder="Tên HS, MSSV, lớp, đề thi…"
+                  className="pl-9"
                 />
               </div>
             </div>
@@ -346,7 +346,7 @@ export default function InstructorGradesPage() {
         </Card>
 
         {error ? (
-          <div className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm text-[#B91C1C]">
+          <div role="alert" className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm text-[#B91C1C]">
             {error}
           </div>
         ) : null}
@@ -372,17 +372,17 @@ export default function InstructorGradesPage() {
                 description="Chưa có bài luyện tập, bài thi thử hoặc bài kiểm tra nào khớp bộ lọc hiện tại."
               />
             ) : (
-              <div className="overflow-x-auto rounded-md border border-[#E2E8F0]">
+              <div className="overflow-x-auto overscroll-x-contain rounded-md border border-[#E2E8F0]">
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Học sinh</TableHead>
-                      <TableHead>Khối / Môn</TableHead>
-                      <TableHead>Loại bài</TableHead>
-                      <TableHead>Nội dung / Đề bài</TableHead>
-                      <TableHead className="text-right">Điểm (Thang 10)</TableHead>
-                      <TableHead>Trạng thái</TableHead>
-                      <TableHead>Thời gian</TableHead>
+                      <TableHead className="whitespace-nowrap">Học sinh</TableHead>
+                      <TableHead className="whitespace-nowrap">Khối / Môn</TableHead>
+                      <TableHead className="whitespace-nowrap">Loại bài</TableHead>
+                      <TableHead className="whitespace-nowrap">Nội dung / Đề bài</TableHead>
+                      <TableHead className="whitespace-nowrap text-right">Điểm (Thang 10)</TableHead>
+                      <TableHead className="whitespace-nowrap">Trạng thái</TableHead>
+                      <TableHead className="whitespace-nowrap">Thời gian</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>

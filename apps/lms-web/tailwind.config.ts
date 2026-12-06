@@ -21,15 +21,22 @@ const config: Config = {
           DEFAULT: "#1E3A8A",
           hover: "#1E40AF",
           soft: "#EFF6FF",
+          border: "#BFDBFE",
         },
         status: {
           success: "#047857",
           successBg: "#ECFDF5",
+          successBorder: "#A7F3D0",
           warning: "#B45309",
           warningBg: "#FFFBEB",
+          warningBorder: "#FDE68A",
           danger: "#B91C1C",
           dangerBg: "#FEF2F2",
+          dangerBorder: "#FECACA",
         },
+      },
+      boxShadow: {
+        card: "0 1px 2px rgba(15, 23, 42, 0.04)",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],

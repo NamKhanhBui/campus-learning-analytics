@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select } from "@/components/ui/input";
+import { PageHeader } from "@/components/ui/page-header";
 import { EmptyState, Skeleton } from "@/components/ui/skeleton";
 import {
   QuestionRenderer2025,
@@ -194,25 +195,25 @@ export default function StudentPracticePage() {
         { label: "Luyện tập" },
       ]}
     >
-      <div className="mx-auto max-w-6xl space-y-5">
+      <div className="mx-auto max-w-7xl space-y-6">
+        <PageHeader
+          title="Luyện tập theo Bài học & 4 Mức độ"
+          description="Chọn bài học và mức độ (Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao); hệ thống hiển thị đáp án và lời giải ngay sau từng câu."
+          actions={
+            <Badge variant={filters && filters.total_wrong_questions > 0 ? "warning" : "neutral"} className="font-mono-num">
+              Câu sai cần ôn: {filters?.total_wrong_questions ?? 0}
+            </Badge>
+          }
+        />
+
         {/* Top Filter Panel */}
         <Card>
-          <CardHeader className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <CardTitle>Luyện tập theo Bài học & 4 Mức độ (Khối 10 · 11 · 12)</CardTitle>
-              <p className="mt-0.5 text-xs text-[#64748B]">
-                Chọn bài học, 4 mức độ (Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao); làm câu nào hệ thống hiển thị đáp án chính xác của câu đó ngay lập tức.
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              <Badge variant={filters && filters.total_wrong_questions > 0 ? "warning" : "neutral"} className="font-mono-num">
-                Câu sai cần ôn: {filters?.total_wrong_questions ?? 0}
-              </Badge>
-            </div>
+          <CardHeader>
+            <CardTitle>Thiết lập phiên luyện tập</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {/* Grade pills */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Lọc theo khối lớp">
               <span className="text-xs font-medium text-[#475569]">Khối lớp:</span>
               {[
                 { id: "", label: "Tất cả khối" },
@@ -223,6 +224,7 @@ export default function StudentPracticePage() {
                 <button
                   key={g.id || "all"}
                   type="button"
+                  aria-pressed={gradeLevel === g.id}
                   onClick={() => {
                     setGradeLevel(g.id);
                     setCourseId("");
@@ -232,8 +234,8 @@ export default function StudentPracticePage() {
                   }}
                   className={
                     gradeLevel === g.id
-                      ? "rounded-md border border-[#1E3A8A] bg-[#1E3A8A] px-3 py-1.5 text-xs font-medium text-white"
-                      : "rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#475569] hover:bg-[#F8FAFC]"
+                      ? "min-h-[34px] rounded-md border border-[#1E3A8A] bg-[#1E3A8A] px-3 py-1.5 text-xs font-medium text-white transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.96]"
+                      : "min-h-[34px] rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#475569] transition-[background-color,border-color,color,transform] duration-150 ease-out hover:bg-[#F8FAFC] active:scale-[0.96]"
                   }
                 >
                   {g.label}
@@ -246,8 +248,9 @@ export default function StudentPracticePage() {
             ) : (
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#475569]">Môn học</label>
+                  <label htmlFor="prac-course" className="mb-1 block text-xs font-medium text-[#475569]">Môn học</label>
                   <Select
+                    id="prac-course"
                     value={courseId}
                     onChange={(e) => {
                       setCourseId(e.target.value);
@@ -347,7 +350,7 @@ export default function StudentPracticePage() {
                 </div>
 
                 <div className="flex items-end gap-2">
-                  <div className="w-20">
+                  <div className="w-24 shrink-0 sm:w-20">
                     <label className="mb-1 block text-xs font-medium text-[#475569]">Số câu</label>
                     <Select value={String(limit)} onChange={(e) => setLimit(Number(e.target.value))}>
                       <option value="5">5</option>
@@ -408,7 +411,7 @@ export default function StudentPracticePage() {
               <CardTitle>Kết quả Phiên luyện tập ({summary.session_id})</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid grid-cols-3 gap-3 text-center">
+              <div className="grid grid-cols-1 gap-3 text-center sm:grid-cols-3">
                 <div className="rounded-md border border-[#E2E8F0] bg-[#FAFAFA] p-3">
                   <p className="text-xs text-[#64748B]">Đã trả lời</p>
                   <p className="mt-1 font-mono-num text-lg font-semibold text-[#0F172A]">

@@ -324,11 +324,11 @@ export function VideoLessonPlayer({
     <div className="space-y-4">
       {/* 16:9 Clean Video Viewport */}
       <div className="overflow-hidden rounded-md border border-[#E2E8F0] bg-[#0F172A]">
-        <div className="relative flex aspect-video w-full flex-col items-center justify-center px-6 text-center text-white">
-          <p className="font-mono-num text-xs text-[#94A3B8]">
+        <div className="relative flex aspect-video w-full flex-col items-center justify-center px-4 text-center text-white sm:px-6">
+          <p className="max-w-full break-all font-mono-num text-[11px] text-[#94A3B8] sm:text-xs">
             {videoId} · {streamUrl}
           </p>
-          <p className="mt-2 font-mono-num text-2xl font-semibold tracking-tight">
+          <p className="mt-2 font-mono-num text-xl font-semibold tracking-tight sm:text-2xl">
             {formatDurationSeconds(position)} / {formatDurationSeconds(durationSeconds)}
           </p>
           <p className="mt-1 text-xs text-[#CBD5E1]">
@@ -361,6 +361,7 @@ export function VideoLessonPlayer({
                     <button
                       key={cp.checkpoint_id}
                       type="button"
+                      aria-label={`Bài tập tương tác lúc ${formatDurationSeconds(cp.trigger_seconds)}`}
                       title={`Bài tập lúc ${formatDurationSeconds(cp.trigger_seconds)}`}
                       onClick={() => {
                         setPosition(cp.trigger_seconds);
@@ -379,7 +380,7 @@ export function VideoLessonPlayer({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button type="button" size="sm" disabled={Boolean(activeCp)} onClick={handleTogglePlay}>
                 {playing ? (
                   <>
@@ -407,7 +408,7 @@ export function VideoLessonPlayer({
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {cpList.length > 0 ? (
                 <Badge variant={completedCpCount === cpList.length ? "success" : "navy"} className="font-mono-num">
                   Điểm dừng: {completedCpCount}/{cpList.length}
@@ -464,7 +465,7 @@ export function VideoLessonPlayer({
       {activeCp ? (
         <div className="space-y-3 rounded-md border border-[#1E3A8A] bg-[#FFFFFF] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Badge variant="navy" className="font-mono-num">
                 Bài tập tương tác tại {formatDurationSeconds(activeCp.trigger_seconds)}
               </Badge>
@@ -494,7 +495,7 @@ export function VideoLessonPlayer({
           ) : null}
 
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {!activeCp.is_required && !activeCp.completed ? (
                 <Button
                   type="button"
@@ -506,7 +507,7 @@ export function VideoLessonPlayer({
                 </Button>
               ) : null}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {(!activeCp.completed || activeCp.retry_allowed) ? (
                 <Button
                   type="button"

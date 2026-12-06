@@ -19,6 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
+import { PageHeader } from "@/components/ui/page-header";
 import { EmptyState, Skeleton } from "@/components/ui/skeleton";
 
 interface BankQuestionItem {
@@ -440,21 +441,17 @@ export default function InstructorExamsPage() {
         { label: "Ngân hàng & Kỳ thi" },
       ]}
     >
-      <div className="mx-auto max-w-6xl space-y-5">
-        <Card>
-          <CardHeader className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <CardTitle>Soạn Bài luyện tập theo Chương/Bài & Tạo Đề luyện thi</CardTitle>
-              <p className="mt-0.5 text-xs text-[#64748B]">
-                Hỗ trợ nhập gõ tay trực tiếp hoặc tải lên từ tệp Word (.docx) / PDF (.pdf) cho Khối 10, 11, 12.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
+      <div className="mx-auto max-w-7xl space-y-6">
+        <PageHeader
+          title="Ngân hàng Câu hỏi & Kỳ thi"
+          description="Soạn bài luyện tập theo Chương/Bài và tạo đề luyện thi bằng cách gõ tay trực tiếp hoặc tải lên từ tệp Word (.docx) / PDF (.pdf) cho Khối 10, 11, 12."
+          actions={
+            <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
               <Select
                 aria-label="Chọn môn phụ trách"
                 value={selectedCourseId}
                 onChange={(e) => handleCourseSelect(e.target.value)}
-                className="w-56"
+                className="w-full sm:w-56"
               >
                 {courses.map((c) => (
                   <option key={c.course_id} value={c.course_id}>
@@ -471,7 +468,7 @@ export default function InstructorExamsPage() {
                     setSelectedModuleId("");
                     setSelectedLessonId("");
                   }}
-                  className="w-44"
+                  className="w-full sm:w-44"
                 >
                   {currentCourse.versions.map((v) => (
                     <option key={v.course_version_id} value={v.course_version_id}>
@@ -481,6 +478,12 @@ export default function InstructorExamsPage() {
                 </Select>
               ) : null}
             </div>
+          }
+        />
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Phạm vi Chương / Bài học & Chế độ Soạn đề</CardTitle>
           </CardHeader>
 
           <CardContent className="space-y-4">
@@ -539,7 +542,7 @@ export default function InstructorExamsPage() {
             </div>
 
             {/* Primary Tabs */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Chức năng soạn đề và giám sát">
               {[
                 { id: "practice" as const, label: "1. Thêm Bài luyện tập (Chương / Bài học)" },
                 { id: "exams" as const, label: "2. Tạo Đề thi (Phần Luyện thi)" },
@@ -548,11 +551,12 @@ export default function InstructorExamsPage() {
                 <button
                   key={t.id}
                   type="button"
+                  aria-pressed={tab === t.id}
                   onClick={() => setTab(t.id)}
                   className={
                     tab === t.id
-                      ? "rounded-md border border-[#1E3A8A] bg-[#1E3A8A] px-3 py-1.5 text-xs font-medium text-white"
-                      : "rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#475569] hover:bg-[#F8FAFC]"
+                      ? "min-h-[36px] rounded-md border border-[#1E3A8A] bg-[#1E3A8A] px-3 py-1.5 text-xs font-medium text-white transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.96]"
+                      : "min-h-[36px] rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#475569] transition-[background-color,border-color,color,transform] duration-150 ease-out hover:bg-[#F8FAFC] active:scale-[0.96]"
                   }
                 >
                   {t.label}
@@ -561,12 +565,12 @@ export default function InstructorExamsPage() {
             </div>
 
             {message ? (
-              <div className="rounded-md border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-2 text-xs text-[#047857]">
+              <div role="status" className="rounded-md border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-2 text-xs text-[#047857]">
                 {message}
               </div>
             ) : null}
             {error ? (
-              <div className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-xs text-[#B91C1C]">
+              <div role="alert" className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-xs text-[#B91C1C]">
                 {error}
               </div>
             ) : null}
@@ -581,29 +585,31 @@ export default function InstructorExamsPage() {
             <Card className="lg:col-span-6">
               <CardHeader className="space-y-3">
                 <CardTitle>Thêm Câu hỏi Luyện tập</CardTitle>
-                <div className="flex items-center gap-2 text-xs">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
                   <button
                     type="button"
+                    aria-pressed={practiceInputMode === "manual"}
                     onClick={() => setPracticeInputMode("manual")}
                     className={
                       practiceInputMode === "manual"
-                        ? "inline-flex items-center gap-1.5 rounded-md border border-[#1E3A8A] bg-[#EFF6FF] px-3 py-1.5 font-medium text-[#1E3A8A]"
-                        : "inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-[#475569]"
+                        ? "inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-[#1E3A8A] bg-[#EFF6FF] px-3 py-1.5 font-medium text-[#1E3A8A] transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.96]"
+                        : "inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-[#475569] transition-[background-color,border-color,color,transform] duration-150 ease-out hover:bg-[#F8FAFC] active:scale-[0.96]"
                     }
                   >
-                    <PenLine className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <PenLine className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                     <span>Cách 1: Gõ tay từng câu</span>
                   </button>
                   <button
                     type="button"
+                    aria-pressed={practiceInputMode === "document"}
                     onClick={() => setPracticeInputMode("document")}
                     className={
                       practiceInputMode === "document"
-                        ? "inline-flex items-center gap-1.5 rounded-md border border-[#1E3A8A] bg-[#EFF6FF] px-3 py-1.5 font-medium text-[#1E3A8A]"
-                        : "inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-[#475569]"
+                        ? "inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-[#1E3A8A] bg-[#EFF6FF] px-3 py-1.5 font-medium text-[#1E3A8A] transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.96]"
+                        : "inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5 text-[#475569] transition-[background-color,border-color,color,transform] duration-150 ease-out hover:bg-[#F8FAFC] active:scale-[0.96]"
                     }
                   >
-                    <FileUp className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <FileUp className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                     <span>Cách 2: Nhập file Word / PDF</span>
                   </button>
                 </div>
@@ -612,7 +618,7 @@ export default function InstructorExamsPage() {
               <CardContent>
                 {practiceInputMode === "manual" ? (
                   <form onSubmit={handleCreateManualQuestion} className="space-y-3 text-xs">
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                       <div>
                         <label className="mb-1 block font-medium text-[#475569]">Dạng câu</label>
                         <Select value={qFormat} onChange={(e) => setQFormat(e.target.value as QuestionFormat2025)}>
@@ -644,7 +650,7 @@ export default function InstructorExamsPage() {
 
                     {qFormat === "multiple_choice" ? (
                       <div className="space-y-2 rounded-md border border-[#E2E8F0] bg-[#FAFAFA] p-3">
-                        <div className="grid grid-cols-2 gap-2">
+                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                           <Input placeholder="Phương án A" value={optA} onChange={(e) => setOptA(e.target.value)} />
                           <Input placeholder="Phương án B" value={optB} onChange={(e) => setOptB(e.target.value)} />
                           <Input placeholder="Phương án C" value={optC} onChange={(e) => setOptC(e.target.value)} />
@@ -868,7 +874,7 @@ export default function InstructorExamsPage() {
                       onChange={(e) => setExamTitle(e.target.value)}
                     />
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <div>
                       <label className="mb-1 block font-medium text-[#475569]">Loại kỳ thi</label>
                       <Select value={examType} onChange={(e) => setExamType(e.target.value as ExamType2025)}>
@@ -1001,7 +1007,7 @@ export default function InstructorExamsPage() {
                 aria-label="Chọn đề thi giám sát"
                 value={selectedExamId}
                 onChange={(e) => setSelectedExamId(e.target.value)}
-                className="w-80"
+                className="w-full sm:w-80"
               >
                 {managedExams.map((ex) => (
                   <option key={ex.exam_id} value={ex.exam_id}>
@@ -1017,25 +1023,25 @@ export default function InstructorExamsPage() {
                   description="Chưa có phiên thi nào được ghi nhận cho đề thi đang chọn."
                 />
               ) : (
-                <div className="overflow-x-auto rounded-md border border-[#E2E8F0]">
+                <div className="overflow-x-auto overscroll-x-contain rounded-md border border-[#E2E8F0]">
                   <table className="w-full text-left text-xs">
                     <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]">
                       <tr>
-                        <th className="px-3 py-2.5">Mã HS</th>
-                        <th className="px-3 py-2.5">Họ và tên</th>
-                        <th className="px-3 py-2.5">Lớp</th>
-                        <th className="px-3 py-2.5">Trạng thái</th>
-                        <th className="px-3 py-2.5">Điểm</th>
-                        <th className="px-3 py-2.5">Vi phạm</th>
+                        <th scope="col" className="whitespace-nowrap px-3 py-2.5 font-semibold sm:px-4">Mã HS</th>
+                        <th scope="col" className="whitespace-nowrap px-3 py-2.5 font-semibold sm:px-4">Họ và tên</th>
+                        <th scope="col" className="whitespace-nowrap px-3 py-2.5 font-semibold sm:px-4">Lớp</th>
+                        <th scope="col" className="whitespace-nowrap px-3 py-2.5 font-semibold sm:px-4">Trạng thái</th>
+                        <th scope="col" className="whitespace-nowrap px-3 py-2.5 font-semibold sm:px-4">Điểm</th>
+                        <th scope="col" className="whitespace-nowrap px-3 py-2.5 font-semibold sm:px-4">Vi phạm</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E2E8F0] bg-[#FFFFFF]">
                       {proctorRows.map((row) => (
-                        <tr key={row.session_id}>
-                          <td className="px-3 py-2.5 font-mono-num">{row.student_code}</td>
-                          <td className="px-3 py-2.5 font-medium text-[#0F172A]">{row.full_name}</td>
-                          <td className="px-3 py-2.5 font-mono-num">{row.class_name}</td>
-                          <td className="px-3 py-2.5">
+                        <tr key={row.session_id} className="transition-colors hover:bg-[#F8FAFC]">
+                          <td className="px-3 py-2.5 font-mono-num sm:px-4">{row.student_code}</td>
+                          <td className="px-3 py-2.5 font-medium text-[#0F172A] sm:px-4">{row.full_name}</td>
+                          <td className="px-3 py-2.5 font-mono-num sm:px-4">{row.class_name}</td>
+                          <td className="px-3 py-2.5 sm:px-4">
                             <Badge
                               variant={
                                 row.status === "auto_submitted_violation"
@@ -1050,10 +1056,10 @@ export default function InstructorExamsPage() {
                               {row.status}
                             </Badge>
                           </td>
-                          <td className="px-3 py-2.5 font-mono-num font-semibold text-[#1E3A8A]">
+                          <td className="px-3 py-2.5 font-mono-num font-semibold text-[#1E3A8A] sm:px-4">
                             {row.total_score !== null ? row.total_score.toFixed(2) : "—"}
                           </td>
-                          <td className="px-3 py-2.5 font-mono-num">
+                          <td className="px-3 py-2.5 font-mono-num sm:px-4">
                             <span className={row.violation_count > 0 ? "font-semibold text-[#B91C1C]" : "text-[#475569]"}>
                               {row.violation_count}
                             </span>

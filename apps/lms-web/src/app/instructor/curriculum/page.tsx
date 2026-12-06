@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
+import { PageHeader } from "@/components/ui/page-header";
 import { EmptyState, Skeleton } from "@/components/ui/skeleton";
 import { QuizAuthoringPanel } from "@/components/instructor/quiz-authoring-panel";
 import { VideoCheckpointPanel } from "@/components/instructor/video-checkpoint-panel";
@@ -197,15 +198,11 @@ export default function InstructorCurriculumPage() {
       portal="instructor"
       breadcrumbs={[{ label: "Cổng Giáo viên" }, { label: "Quản lý Chương trình & Bộ sách" }]}
     >
-      <div className="mx-auto max-w-7xl space-y-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h1 className="text-lg font-semibold text-[#0F172A]">Quản lý Chương trình & Bộ sách</h1>
-            <p className="mt-0.5 text-xs text-[#64748B]">
-              Cấu hình phiên bản bộ sách, chương mục, bài học bắt buộc và ngân hàng câu hỏi GDPT 2018.
-            </p>
-          </div>
-        </div>
+      <div className="mx-auto max-w-7xl space-y-6">
+        <PageHeader
+          title="Quản lý Chương trình & Bộ sách"
+          description="Cấu hình phiên bản bộ sách, chương mục, bài học bắt buộc và ngân hàng câu hỏi GDPT 2018."
+        />
 
         {error ? (
           <div role="alert" className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs text-[#B91C1C]">
@@ -224,10 +221,10 @@ export default function InstructorCurriculumPage() {
             description="Tài khoản giáo viên hiện chưa phụ trách môn học nào trong học kỳ."
           />
         ) : (
-          <div className="space-y-5">
+          <div className="space-y-6">
             {/* Course & Course Version Selector Bar */}
             <Card>
-              <CardContent className="grid grid-cols-1 gap-4 p-4 md:grid-cols-3">
+              <CardContent className="grid grid-cols-1 gap-4 md:grid-cols-3">
                 <div>
                   <label htmlFor="inst-course-sel" className="mb-1 block text-xs font-medium text-[#0F172A]">
                     Môn học phụ trách
@@ -267,7 +264,7 @@ export default function InstructorCurriculumPage() {
                   </Select>
                 </div>
 
-                <form onSubmit={handleCreateVersion} className="flex items-end gap-2">
+                <form onSubmit={handleCreateVersion} className="flex flex-col gap-2 sm:flex-row sm:items-end">
                   <div className="flex-1">
                     <label htmlFor="new-ver-label" className="mb-1 block text-xs font-medium text-[#0F172A]">
                       Thêm bộ sách mới
@@ -293,13 +290,13 @@ export default function InstructorCurriculumPage() {
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               {/* Left: Modules & Lessons Manager */}
-              <div className="space-y-4 lg:col-span-7">
+              <div className="min-w-0 space-y-4 lg:col-span-7">
                 <Card>
                   <CardHeader>
                     <CardTitle>Cấu trúc Chương & Bài học</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <form onSubmit={handleCreateModule} className="flex gap-2">
+                    <form onSubmit={handleCreateModule} className="flex flex-col gap-2 sm:flex-row">
                       <Input
                         placeholder="Tên chương mới (ví dụ: Chương 3: Nguyên hàm - Tích phân)"
                         value={newModuleTitle}
@@ -325,24 +322,24 @@ export default function InstructorCurriculumPage() {
                                 <span className="font-mono-num text-[#1E3A8A]">#{mod.order_index}</span> {mod.title}
                               </p>
                               <div className="flex items-center gap-1">
-                                <button
-                                  type="button"
-                                  aria-label="Di chuyển chương lên"
-                                  disabled={mIdx === 0}
-                                  onClick={() => handleSwapModuleOrder(mIdx, -1)}
-                                  className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-1 text-[#475569] hover:bg-[#F1F5F9] disabled:opacity-40"
-                                >
-                                  <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.5} />
-                                </button>
-                                <button
-                                  type="button"
-                                  aria-label="Di chuyển chương xuống"
-                                  disabled={mIdx === tree.modules.length - 1}
-                                  onClick={() => handleSwapModuleOrder(mIdx, 1)}
-                                  className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-1 text-[#475569] hover:bg-[#F1F5F9] disabled:opacity-40"
-                                >
-                                  <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.5} />
-                                </button>
+                                  <button
+                                    type="button"
+                                    aria-label="Di chuyển chương lên"
+                                    disabled={mIdx === 0}
+                                    onClick={() => handleSwapModuleOrder(mIdx, -1)}
+                                    className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-1.5 text-[#475569] transition-[background-color,transform] duration-150 ease-out hover:bg-[#F1F5F9] enabled:active:scale-[0.96] disabled:opacity-40"
+                                  >
+                                    <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    aria-label="Di chuyển chương xuống"
+                                    disabled={mIdx === tree.modules.length - 1}
+                                    onClick={() => handleSwapModuleOrder(mIdx, 1)}
+                                    className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-1.5 text-[#475569] transition-[background-color,transform] duration-150 ease-out hover:bg-[#F1F5F9] enabled:active:scale-[0.96] disabled:opacity-40"
+                                  >
+                                    <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                                  </button>
                               </div>
                             </div>
 
@@ -359,11 +356,12 @@ export default function InstructorCurriculumPage() {
                                     </p>
                                   </div>
                                   <div className="flex items-center gap-2">
-                                    <button
-                                      type="button"
-                                      onClick={() => handleToggleMandatory(les)}
-                                      className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] px-2 py-1 text-[11px] hover:bg-[#F8FAFC]"
-                                    >
+                                      <button
+                                        type="button"
+                                        aria-pressed={les.is_mandatory}
+                                        onClick={() => handleToggleMandatory(les)}
+                                        className="inline-flex min-h-[28px] items-center gap-1 rounded-md border border-[#E2E8F0] px-2.5 py-1 text-xs transition-[background-color,transform] duration-150 ease-out hover:bg-[#F8FAFC] active:scale-[0.96]"
+                                      >
                                       <Flag className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
                                       <span>{les.is_mandatory ? "Bắt buộc" : "Tự chọn"}</span>
                                     </button>
@@ -438,7 +436,7 @@ export default function InstructorCurriculumPage() {
                           value={newLessonTitle}
                           onChange={(e) => setNewLessonTitle(e.target.value)}
                         />
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
                           <label className="flex items-center gap-2 text-xs text-[#0F172A]">
                             <input
                               type="checkbox"
@@ -460,7 +458,7 @@ export default function InstructorCurriculumPage() {
               </div>
 
               {/* Right: Quiz & Video Interactive Authoring */}
-              <div className="lg:col-span-5">
+              <div className="min-w-0 lg:col-span-5">
                 {selectedVideoLesson && selectedVideoLesson.video ? (
                   <VideoCheckpointPanel
                     courseId={selectedCourseId}

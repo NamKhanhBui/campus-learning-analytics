@@ -95,9 +95,10 @@ export function AnalyticsShell({
             <Link
               key={item.href}
               href={item.href}
+              aria-current={active ? "page" : undefined}
               onClick={() => setMobileOpen(false)}
               className={cn(
-                "flex items-center gap-2.5 rounded-md border px-3 py-2 text-sm font-medium transition-colors",
+                "flex items-center gap-2.5 rounded-md border px-3 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]",
                 active
                   ? "border-[#BFDBFE] bg-[#EFF6FF] text-[#1E3A8A]"
                   : "border-transparent text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
@@ -129,14 +130,14 @@ export function AnalyticsShell({
       </aside>
 
       {mobileOpen ? (
-        <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true" aria-label="Menu điều hướng phân tích">
           <div className="fixed inset-0 bg-[#0F172A]/30" onClick={() => setMobileOpen(false)} />
-          <div className="relative z-10 w-[240px] border-r border-[#E2E8F0] bg-[#FFFFFF]">
+          <div className="relative z-10 w-[min(260px,85vw)] overflow-y-auto overscroll-contain border-r border-[#E2E8F0] bg-[#FFFFFF]">
             <button
               type="button"
               aria-label="Đóng menu"
               onClick={() => setMobileOpen(false)}
-              className="absolute right-3 top-3.5 rounded-md p-1 text-[#475569] hover:bg-[#F1F5F9]"
+              className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-md text-[#475569] hover:bg-[#F1F5F9]"
             >
               <X className="h-4 w-4" strokeWidth={1.5} />
             </button>
@@ -148,19 +149,19 @@ export function AnalyticsShell({
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Global Top Bar + Mandatory Data Watermark */}
         <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-[#FFFFFF] px-4 py-2.5 lg:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+            <div className="flex min-w-0 items-center gap-2 text-xs">
               <button
                 type="button"
                 aria-label="Mở menu"
                 onClick={() => setMobileOpen(true)}
-                className="rounded-md border border-[#E2E8F0] p-1.5 text-[#475569] lg:hidden"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#E2E8F0] text-[#475569] hover:bg-[#F8FAFC] lg:hidden"
               >
                 <Menu className="h-4 w-4" strokeWidth={1.5} />
               </button>
-              <span className="text-[#64748B]">Analytics</span>
-              <ChevronRight className="h-3.5 w-3.5 text-[#94A3B8]" strokeWidth={1.5} aria-hidden="true" />
-              <span className="font-semibold text-[#0F172A]">{title}</span>
+              <span className="shrink-0 text-[#64748B]">Analytics</span>
+              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#94A3B8]" strokeWidth={1.5} aria-hidden="true" />
+              <span className="truncate font-semibold text-[#0F172A]">{title}</span>
             </div>
 
             {/* Data Watermark Status Strip */}

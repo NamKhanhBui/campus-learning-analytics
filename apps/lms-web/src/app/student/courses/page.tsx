@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { PageHeader } from "@/components/ui/page-header";
 import { EmptyState, Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -58,29 +59,27 @@ export default function StudentCoursesPage() {
       portal="student"
       breadcrumbs={[{ label: "Cổng Học sinh" }, { label: "Môn học của tôi" }]}
     >
-      <div className="mx-auto max-w-6xl space-y-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h1 className="text-lg font-semibold text-[#0F172A]">Môn học của tôi</h1>
-            <p className="mt-0.5 text-xs text-[#64748B]">
-              Theo dõi tiến độ các bài học bắt buộc theo phiên bản bộ sách GDPT 2018.
-            </p>
-          </div>
-          <div className="relative w-full sm:w-64">
-            <Search
-              className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#64748B]"
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
-            <Input
-              aria-label="Tìm kiếm môn học"
-              placeholder="Tìm mã môn hoặc tên môn..."
-              className="pl-9"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </div>
-        </div>
+      <div className="mx-auto max-w-7xl space-y-6">
+        <PageHeader
+          title="Môn học của tôi"
+          description="Theo dõi tiến độ các bài học bắt buộc theo phiên bản bộ sách GDPT 2018."
+          actions={
+            <div className="relative w-full sm:w-64">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+              <Input
+                aria-label="Tìm kiếm môn học"
+                placeholder="Tìm mã môn hoặc tên môn…"
+                className="pl-9"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </div>
+          }
+        />
 
         <Tabs value={category} defaultValue="Tất cả" onValueChange={setCategory}>
           <TabsList className="flex-wrap">
@@ -191,9 +190,16 @@ export default function StudentCoursesPage() {
                             {course.completed_mandatory}/{course.total_mandatory} ({pct}%)
                           </span>
                         </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
+                        <div
+                          role="progressbar"
+                          aria-valuenow={pct}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          aria-label={`Tiến độ hoàn thành ${course.course_name}`}
+                          className="h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8F0]"
+                        >
                           <div
-                            className="h-full bg-[#1E3A8A] transition-all"
+                            className="h-full bg-[#1E3A8A] transition-[width] duration-200 ease-out"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -201,7 +207,7 @@ export default function StudentCoursesPage() {
 
                       <Link
                         href={`/student/learn/${encodeURIComponent(course.course_version_id)}?enrollmentId=${encodeURIComponent(course.enrollment_id)}`}
-                        className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-md bg-[#1E3A8A] px-4 text-xs font-medium text-white transition-colors hover:bg-[#1E40AF]"
+                        className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-md bg-[#1E3A8A] px-4 text-xs font-medium text-white transition-[background-color,transform] duration-150 ease-out hover:bg-[#1E40AF] active:scale-[0.96] sm:min-h-[36px]"
                       >
                         <span>Vào học</span>
                         <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />

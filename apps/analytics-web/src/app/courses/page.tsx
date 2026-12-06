@@ -21,6 +21,7 @@ import {
   CardHeader,
   CardTitle,
   EmptyState,
+  PageHeader,
   Select,
   Skeleton,
 } from "@/components/ui/primitives";
@@ -115,22 +116,20 @@ export default function CoursePerformancePage() {
 
   return (
     <AnalyticsShell title="Hiệu quả Môn học & Điểm dừng quan sát">
-      <div className="mx-auto max-w-7xl space-y-5">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h1 className="text-lg font-semibold text-[#0F172A]">Hiệu quả Môn học & Điểm dừng quan sát</h1>
-            <p className="mt-0.5 text-xs text-[#64748B]">
-              Theo dõi tỷ lệ hoàn thành theo phiên bản bộ sách và danh sách học sinh gián đoạn học tập.
-            </p>
-          </div>
-          <Badge variant="navy" className="font-mono-num">
-            Completion Rate @ T: {formatPct(completionRate)}
-          </Badge>
-        </div>
+      <div className="mx-auto max-w-7xl space-y-6">
+        <PageHeader
+          title="Hiệu quả Môn học & Điểm dừng quan sát"
+          description="Theo dõi tỷ lệ hoàn thành theo phiên bản bộ sách và danh sách học sinh gián đoạn học tập."
+          actions={
+            <Badge variant="navy" className="font-mono-num">
+              Completion Rate @ T: {formatPct(completionRate)}
+            </Badge>
+          }
+        />
 
         {/* Filter Bar */}
         <Card>
-          <CardContent className="grid grid-cols-1 gap-3 p-4 md:grid-cols-3">
+          <CardContent className="grid grid-cols-1 gap-3 md:grid-cols-3">
             <div>
               <label htmlFor="c-dept" className="mb-1 block text-xs font-medium text-[#0F172A]">
                 Tổ chuyên môn
@@ -282,21 +281,21 @@ export default function CoursePerformancePage() {
                   />
                 </CardContent>
               ) : (
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto overscroll-x-contain">
                   <table className="w-full border-collapse text-left text-sm">
-                    <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold uppercase tracking-wide text-[#475569]">
+                    <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold text-[#475569]">
                       <tr>
-                        <th className="px-4 py-2.5">Mã học sinh (Ẩn danh)</th>
-                        <th className="px-4 py-2.5">Lớp</th>
-                        <th className="px-4 py-2.5">Tổ hợp</th>
-                        <th className="px-4 py-2.5">Ngày hoạt động cuối</th>
-                        <th className="px-4 py-2.5 text-right">Số ngày gián đoạn</th>
-                        <th className="px-4 py-2.5">Bài học gần nhất</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5">Mã học sinh (Ẩn danh)</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5">Lớp</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5">Tổ hợp</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5">Ngày hoạt động cuối</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Số ngày gián đoạn</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5">Bài học gần nhất</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E2E8F0]">
                       {atRisk.map((row) => (
-                        <tr key={row.enrollment_id} className="hover:bg-[#FAFAFA]">
+                        <tr key={row.enrollment_id} className="transition-colors hover:bg-[#F8FAFC]">
                           <td className="px-4 py-2.5 font-mono-num text-xs font-semibold text-[#1E3A8A]">
                             {row.student_id}
                           </td>

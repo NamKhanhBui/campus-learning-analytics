@@ -1,0 +1,31 @@
+[
+  {
+    "date": "2026-12-03",
+    "entry": "apps/lms-web/src/app/page.tsx",
+    "shape": "Narrative Workflow",
+    "genre": "editorial",
+    "theme": "Grid (deal: manual)",
+    "axes": "Inline|Two-column asymmetric|Hairline|Solid|Margin-aligned|None",
+    "hero": "Stage",
+    "nav": "edge-aligned",
+    "footer": "mast",
+    "imagery": "product sample in hero slot",
+    "photos": [],
+    "sections": [
+      "Hero Stage (Product Workflow Specimen)",
+      "Interactive Grade & Subject Switcher",
+      "3-Stage Exam Prep Roadmap",
+      "QD 764 Exam Spec Table",
+      "Action Band",
+      "Mast Footer"
+    ],
+    "signature": "Grade-switched THPT Subject Matrix & 3-Stage QD 764 Exam Prep Roadmap",
+    "fingerprint": "Inline|Two-column asymmetric|Hairline|Solid|Margin-aligned|None",
+    "waived": [
+      "23",
+      "F4",
+      "F7"
+    ],
+    "prompt": "Xây dựng trang chủ cho nền tảng học trực tuyến THPT, ưu tiên cảm giác hiện đại, rõ ràng, có khu vực chọn môn học và lộ trình ôn thi."
+  }
+]

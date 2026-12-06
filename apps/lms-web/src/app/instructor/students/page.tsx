@@ -9,6 +9,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select } from "@/components/ui/input";
+import { PageHeader } from "@/components/ui/page-header";
 import { EmptyState, Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
@@ -84,22 +85,20 @@ export default function InstructorStudentsPage() {
       portal="instructor"
       breadcrumbs={[{ label: "Cổng Giáo viên" }, { label: "Danh sách Học sinh theo Lớp" }]}
     >
-      <div className="mx-auto max-w-7xl space-y-5">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h1 className="text-lg font-semibold text-[#0F172A]">Danh sách Học sinh theo Lớp</h1>
-            <p className="mt-0.5 text-xs text-[#64748B]">
-              Theo dõi tình hình hoàn thành bài học bắt buộc theo Khối, Lớp và Tổ hợp môn GDPT 2018.
-            </p>
-          </div>
-          <span className="font-mono-num text-xs text-[#64748B]">
-            Hiển thị {items.length} lượt ghi danh
-          </span>
-        </div>
+      <div className="mx-auto max-w-7xl space-y-6">
+        <PageHeader
+          title="Danh sách Học sinh theo Lớp"
+          description="Theo dõi tình hình hoàn thành bài học bắt buộc theo Khối, Lớp và Tổ hợp môn GDPT 2018."
+          actions={
+            <span className="font-mono-num text-xs text-[#64748B]">
+              Hiển thị {items.length} lượt ghi danh
+            </span>
+          }
+        />
 
         {/* Filter Bar */}
         <Card>
-          <CardContent className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
+          <CardContent className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <label htmlFor="flt-grade" className="mb-1 block text-xs font-medium text-[#0F172A]">
                 Khối lớp
@@ -195,57 +194,59 @@ export default function InstructorStudentsPage() {
             description="Thử thay đổi điều kiện Khối, Lớp hoặc Tổ hợp môn để xem danh sách."
           />
         ) : (
-          <Card>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Mã học sinh</TableHead>
-                  <TableHead>Họ và tên</TableHead>
-                  <TableHead>Lớp</TableHead>
-                  <TableHead>Tổ hợp môn</TableHead>
-                  <TableHead>Môn học</TableHead>
-                  <TableHead className="text-right">Hoàn thành</TableHead>
-                  <TableHead className="text-right">Tỷ lệ (%)</TableHead>
-                  <TableHead>Trạng thái</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {items.map((row) => {
-                  const isDone =
-                    row.total_mandatory > 0 && row.completed_mandatory >= row.total_mandatory;
-                  return (
-                    <TableRow key={row.enrollment_id}>
-                      <TableCell className="font-mono-num text-xs font-semibold text-[#1E3A8A]">
-                        {row.student_code}
-                      </TableCell>
-                      <TableCell className="font-medium text-[#0F172A]">{row.full_name}</TableCell>
-                      <TableCell className="font-mono-num text-xs text-[#475569]">
-                        {row.class_name}
-                      </TableCell>
-                      <TableCell className="text-xs text-[#475569]">{row.major}</TableCell>
-                      <TableCell>
-                        <span className="font-mono-num text-xs font-semibold text-[#0F172A]">
-                          {row.course_id}
-                        </span>
-                      </TableCell>
-                      <TableCell className="text-right font-mono-num text-xs font-semibold text-[#0F172A]">
-                        {row.completed_mandatory}/{row.total_mandatory}
-                      </TableCell>
-                      <TableCell className="text-right font-mono-num text-xs font-semibold text-[#0F172A]">
-                        {row.progress_pct !== null ? `${row.progress_pct.toFixed(2)}%` : "N/A"}
-                      </TableCell>
-                      <TableCell>
-                        {isDone ? (
-                          <Badge variant="success">Đạt</Badge>
-                        ) : (
-                          <Badge variant="warning">Đang học</Badge>
-                        )}
-                      </TableCell>
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
+          <Card className="overflow-hidden">
+            <div className="overflow-x-auto overscroll-x-contain">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="whitespace-nowrap">Mã học sinh</TableHead>
+                    <TableHead className="whitespace-nowrap">Họ và tên</TableHead>
+                    <TableHead className="whitespace-nowrap">Lớp</TableHead>
+                    <TableHead className="whitespace-nowrap">Tổ hợp môn</TableHead>
+                    <TableHead className="whitespace-nowrap">Môn học</TableHead>
+                    <TableHead className="whitespace-nowrap text-right">Hoàn thành</TableHead>
+                    <TableHead className="whitespace-nowrap text-right">Tỷ lệ (%)</TableHead>
+                    <TableHead className="whitespace-nowrap">Trạng thái</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {items.map((row) => {
+                    const isDone =
+                      row.total_mandatory > 0 && row.completed_mandatory >= row.total_mandatory;
+                    return (
+                      <TableRow key={row.enrollment_id}>
+                        <TableCell className="whitespace-nowrap font-mono-num text-xs font-semibold text-[#1E3A8A]">
+                          {row.student_code}
+                        </TableCell>
+                        <TableCell className="whitespace-nowrap font-medium text-[#0F172A]">{row.full_name}</TableCell>
+                        <TableCell className="whitespace-nowrap font-mono-num text-xs text-[#475569]">
+                          {row.class_name}
+                        </TableCell>
+                        <TableCell className="text-xs text-[#475569]">{row.major}</TableCell>
+                        <TableCell className="whitespace-nowrap">
+                          <span className="font-mono-num text-xs font-semibold text-[#0F172A]">
+                            {row.course_id}
+                          </span>
+                        </TableCell>
+                        <TableCell className="whitespace-nowrap text-right font-mono-num text-xs font-semibold text-[#0F172A]">
+                          {row.completed_mandatory}/{row.total_mandatory}
+                        </TableCell>
+                        <TableCell className="whitespace-nowrap text-right font-mono-num text-xs font-semibold text-[#0F172A]">
+                          {row.progress_pct !== null ? `${row.progress_pct.toFixed(2)}%` : "N/A"}
+                        </TableCell>
+                        <TableCell className="whitespace-nowrap">
+                          {isDone ? (
+                            <Badge variant="success">Đạt</Badge>
+                          ) : (
+                            <Badge variant="warning">Đang học</Badge>
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </div>
           </Card>
         )}
       </div>

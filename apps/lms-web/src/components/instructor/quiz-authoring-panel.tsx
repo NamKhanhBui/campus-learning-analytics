@@ -142,7 +142,7 @@ export function QuizAuthoringPanel({
               <label className="mb-1 block text-xs font-medium text-[#0F172A]">Tiêu đề đề kiểm tra</label>
               <Input value={quizTitle} onChange={(e) => setQuizTitle(e.target.value)} required />
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div>
                 <label className="mb-1 block text-xs font-medium text-[#0F172A]">Thời gian (phút)</label>
                 <Input type="number" min={5} value={timeLimit} onChange={(e) => setTimeLimit(Number(e.target.value))} />

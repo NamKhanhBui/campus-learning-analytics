@@ -269,7 +269,7 @@ export default function MockExamRoomPage() {
         { label: sessionData ? sessionData.exam_title : "Bài thi" },
       ]}
     >
-      <div className="mx-auto max-w-7xl space-y-4">
+      <div className="mx-auto max-w-7xl space-y-6">
         {loading ? (
           <Skeleton className="h-96 w-full" />
         ) : error && !sessionData ? (
@@ -285,15 +285,17 @@ export default function MockExamRoomPage() {
         ) : sessionData ? (
           <>
             {/* Top Guard / Result Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-4 py-3">
-              <div>
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-4 py-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:px-5">
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="neutral" className="font-mono-num">
-                    Lớp {sessionData.grade_level} · {sessionData.course_id}
+                    Lớp {sessionData.grade_level} — {sessionData.course_id}
                   </Badge>
                   <span className="font-mono-num text-xs text-[#64748B]">{sessionData.session_id}</span>
                 </div>
-                <h1 className="mt-1 text-base font-semibold text-[#0F172A]">{sessionData.exam_title}</h1>
+                <h1 className="mt-1 break-words text-lg font-bold leading-snug tracking-[-0.015em] text-[#0F172A]">
+                  {sessionData.exam_title}
+                </h1>
               </div>
 
               {inProgress ? (
@@ -318,7 +320,7 @@ export default function MockExamRoomPage() {
             </div>
 
             {inProgress && lastWarning ? (
-              <div className="flex items-center gap-2 rounded-md border border-[#FECACA] bg-[#FEF2F2] px-4 py-2.5 text-xs font-medium text-[#B91C1C]">
+              <div role="alert" className="flex items-center gap-2 rounded-md border border-[#FECACA] bg-[#FEF2F2] px-4 py-2.5 text-xs font-medium text-[#B91C1C]">
                 <AlertTriangle className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                 <span>
                   Cảnh báo giám sát ({violationCount}/{sessionData.max_violations}): {lastWarning}.
@@ -327,7 +329,7 @@ export default function MockExamRoomPage() {
             ) : null}
 
             {error ? (
-              <div className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-4 py-2.5 text-xs text-[#B91C1C]">
+              <div role="alert" className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-4 py-2.5 text-xs text-[#B91C1C]">
                 {error}
               </div>
             ) : null}
@@ -337,7 +339,7 @@ export default function MockExamRoomPage() {
               <Card>
                 <CardHeader className="flex flex-wrap items-center justify-between gap-2">
                   <CardTitle className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#047857]" strokeWidth={1.5} />
+                    <CheckCircle2 className="h-4 w-4 text-[#047857]" strokeWidth={1.5} aria-hidden="true" />
                     <span>Kết quả Chấm điểm Chính thức</span>
                   </CardTitle>
                   <Link href="/student/mock-exams">
@@ -393,7 +395,7 @@ export default function MockExamRoomPage() {
 
             {/* 2-Column Exam Room Layout (Left 70% Questions + Right 30% Clock & OMR) */}
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <div className="space-y-4 lg:col-span-8">
+              <div className="min-w-0 space-y-4 lg:col-span-8">
                 {/* Optional Informatics Track Selector */}
                 {sessionData.requires_track_selection ? (
                   <Card>
@@ -404,7 +406,7 @@ export default function MockExamRoomPage() {
                           Điểm sẽ tính trên 2 câu chung và 2 câu thuộc phân ban bạn chọn.
                         </p>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         {[
                           { id: "cs_track" as const, label: "Khoa học Máy tính (KHMT)" },
                           { id: "applied_track" as const, label: "Tin học Ứng dụng (THUD)" },
@@ -446,8 +448,8 @@ export default function MockExamRoomPage() {
               </div>
 
               {/* Right Sticky OMR & Server Timer Sidebar */}
-              <div className="lg:col-span-4">
-                <div className="sticky top-6 space-y-4">
+              <div className="min-w-0 lg:col-span-4">
+                <div className="space-y-4 lg:sticky lg:top-20">
                   <Card>
                     <CardHeader className="pb-2">
                       <CardTitle className="flex items-center justify-between text-sm">
@@ -551,7 +553,7 @@ export default function MockExamRoomPage() {
                 aria-modal="true"
                 aria-labelledby="submit-exam-modal-title"
               >
-                <div className="w-full max-w-md rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-5">
+                <div className="max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-5">
                   <h2 id="submit-exam-modal-title" className="text-base font-semibold text-[#0F172A]">
                     Xác nhận nộp bài thi
                   </h2>
@@ -573,7 +575,7 @@ export default function MockExamRoomPage() {
                   <p className="mt-2 text-xs text-[#64748B]">
                     Sau khi xác nhận nộp bài, hệ thống sẽ chốt bài làm và chuyển sang màn hình hiển thị điểm số chính thức.
                   </p>
-                  <div className="mt-5 flex items-center justify-end gap-2">
+                  <div className="mt-5 flex flex-wrap items-center justify-end gap-2">
                     <Button
                       type="button"
                       variant="outline"

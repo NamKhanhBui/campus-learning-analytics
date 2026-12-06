@@ -13,6 +13,7 @@ import {
   CardTitle,
   EmptyState,
   Input,
+  PageHeader,
   Select,
   Skeleton,
 } from "@/components/ui/primitives";
@@ -157,13 +158,11 @@ export default function OpsPipelinePage() {
 
   return (
     <AnalyticsShell title="Vận hành Dữ liệu & Đối soát">
-      <div className="mx-auto max-w-7xl space-y-5">
-        <div>
-          <h1 className="text-lg font-semibold text-[#0F172A]">Vận hành Dữ liệu & Đối soát Pipeline</h1>
-          <p className="mt-0.5 text-xs text-[#64748B]">
-            Giám sát phương trình cân bằng dữ liệu, checkpoint lô nạp (batch_manifest), backfill quá 7 ngày và kho Quarantine.
-          </p>
-        </div>
+      <div className="mx-auto max-w-7xl space-y-6">
+        <PageHeader
+          title="Vận hành Dữ liệu & Đối soát Pipeline"
+          description="Giám sát phương trình cân bằng dữ liệu, checkpoint lô nạp (batch_manifest), backfill quá 7 ngày và kho Quarantine."
+        />
 
         {error ? (
           <div role="alert" className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs text-[#B91C1C]">
@@ -186,7 +185,7 @@ export default function OpsPipelinePage() {
                   {balanced ? "Đối soát cân bằng 100%" : "Phát hiện sai lệch"}
                 </Badge>
               </CardHeader>
-              <CardContent className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+              <CardContent className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 <div className="rounded-md border border-[#E2E8F0] bg-[#FAFAFA] p-3">
                   <p className="text-[11px] text-[#64748B]">Tổng nhận</p>
                   <p className="mt-1 font-mono-num text-lg font-semibold text-[#0F172A]">
@@ -229,7 +228,7 @@ export default function OpsPipelinePage() {
                     Các bản ghi gắn cờ requires_backfill = TRUE chưa làm thay đổi Gold/Dashboard cho tới khi được phê duyệt.
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                   <Badge variant={pendingTotal > 0 ? "warning" : "success"} className="font-mono-num">
                     Chờ duyệt: {formatNumber(pendingTotal)} sự kiện
                   </Badge>
@@ -240,9 +239,9 @@ export default function OpsPipelinePage() {
                         value={approverName}
                         onChange={(e) => setApproverName(e.target.value)}
                         placeholder="Người phê duyệt"
-                        className="h-8 w-44 text-xs"
+                        className="w-full sm:h-8 sm:w-44 sm:text-xs"
                       />
-                      <Button size="sm" disabled={approving} onClick={() => handleApproveBackfill()}>
+                      <Button size="sm" className="w-full sm:w-auto" disabled={approving} onClick={() => handleApproveBackfill()}>
                         {approving ? "Đang xử lý..." : "Phê duyệt & Chạy Backfill"}
                       </Button>
                     </>
@@ -256,19 +255,19 @@ export default function OpsPipelinePage() {
                     description="Toàn bộ sự kiện hợp lệ đã đồng bộ với cửa sổ Watermark hiện tại."
                   />
                 ) : (
-                  <div className="overflow-x-auto">
+                  <div className="overflow-x-auto overscroll-x-contain">
                     <table className="w-full border-collapse text-left text-sm">
-                      <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold uppercase tracking-wide text-[#475569]">
+                      <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold text-[#475569]">
                         <tr>
-                          <th className="px-4 py-2.5">Ngày nghiệp vụ (UTC+7)</th>
-                          <th className="px-4 py-2.5 text-right">Số sự kiện chờ</th>
-                          <th className="px-4 py-2.5 text-right">Độ trễ (ngày)</th>
-                          <th className="px-4 py-2.5 text-right">Hành động</th>
+                          <th scope="col" className="whitespace-nowrap px-4 py-2.5">Ngày nghiệp vụ (UTC+7)</th>
+                          <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Số sự kiện chờ</th>
+                          <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Độ trễ (ngày)</th>
+                          <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Hành động</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#E2E8F0]">
                         {pendingDates.map((d) => (
-                          <tr key={d.event_date} className="hover:bg-[#FAFAFA]">
+                          <tr key={d.event_date} className="transition-colors hover:bg-[#F8FAFC]">
                             <td className="px-4 py-2.5 font-mono-num text-xs font-semibold text-[#1E3A8A]">
                               {d.event_date}
                             </td>
@@ -328,24 +327,24 @@ export default function OpsPipelinePage() {
                   <EmptyState title="Chưa có lô nạp nào" description="Chưa ghi nhận manifest nạp dữ liệu trong tầng Clean." />
                 </CardContent>
               ) : (
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto overscroll-x-contain">
                   <table className="w-full border-collapse text-left text-sm">
-                    <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold uppercase tracking-wide text-[#475569]">
+                    <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold text-[#475569]">
                       <tr>
-                        <th className="px-4 py-2.5">Batch ID</th>
-                        <th className="px-4 py-2.5">Trạng thái</th>
-                        <th className="px-4 py-2.5 text-right">Checkpoint</th>
-                        <th className="px-4 py-2.5">Checksum (SHA-256)</th>
-                        <th className="px-4 py-2.5 text-right">Tổng nhận</th>
-                        <th className="px-4 py-2.5 text-right">Sạch</th>
-                        <th className="px-4 py-2.5 text-right">Trùng</th>
-                        <th className="px-4 py-2.5 text-right">Xung đột</th>
-                        <th className="px-4 py-2.5 text-right">Lỗi</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5">Batch ID</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5">Trạng thái</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Checkpoint</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5">Checksum (SHA-256)</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Tổng nhận</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Sạch</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Trùng</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Xung đột</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Lỗi</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E2E8F0]">
                       {batches.map((b) => (
-                        <tr key={b.batch_id} className="hover:bg-[#FAFAFA]">
+                        <tr key={b.batch_id} className="transition-colors hover:bg-[#F8FAFC]">
                           <td className="px-4 py-2.5 font-mono-num text-xs font-semibold text-[#1E3A8A]">{b.batch_id}</td>
                           <td className="px-4 py-2.5">
                             <Badge variant={statusBadgeVariant(b.status)}>{b.status}</Badge>
@@ -377,6 +376,7 @@ export default function OpsPipelinePage() {
                   aria-label="Lọc theo mã lỗi"
                   value={errorCode}
                   onChange={(e) => setErrorCode(e.target.value)}
+                  className="w-full sm:w-56"
                 >
                   <option value="">Tất cả 7 mã lỗi</option>
                   {ERROR_CODES.map((c) => (
@@ -389,20 +389,20 @@ export default function OpsPipelinePage() {
                   <EmptyState title="Kho Quarantine trống" description="Không có bản ghi lỗi khớp bộ lọc hiện tại." />
                 </CardContent>
               ) : (
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto overscroll-x-contain">
                   <table className="w-full border-collapse text-left text-sm">
-                    <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold uppercase tracking-wide text-[#475569]">
+                    <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold text-[#475569]">
                       <tr>
-                        <th className="px-4 py-2.5">Batch</th>
-                        <th className="px-4 py-2.5 text-right">Dòng</th>
-                        <th className="px-4 py-2.5">Mã lỗi</th>
-                        <th className="px-4 py-2.5">Event ID</th>
-                        <th className="px-4 py-2.5">Raw Payload</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5">Batch</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Dòng</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5">Mã lỗi</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5">Event ID</th>
+                        <th scope="col" className="whitespace-nowrap px-4 py-2.5">Raw Payload</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E2E8F0]">
                       {quarantine.map((item, idx) => (
-                        <tr key={`${item.batch_id}-${item.row_number}-${idx}`} className="hover:bg-[#FAFAFA]">
+                        <tr key={`${item.batch_id}-${item.row_number}-${idx}`} className="transition-colors hover:bg-[#F8FAFC]">
                           <td className="px-4 py-2.5 font-mono-num text-xs">{item.batch_id}</td>
                           <td className="px-4 py-2.5 text-right font-mono-num text-xs">{item.row_number}</td>
                           <td className="px-4 py-2.5">

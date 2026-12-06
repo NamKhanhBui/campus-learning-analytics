@@ -17,7 +17,7 @@ import { apiFetch } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
 import { NkBrandLogo } from "@/components/layout/nk-brand";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 
 type AuthMode = "login" | "register" | "forgot";
@@ -251,7 +251,7 @@ export function LoginForm() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col justify-between bg-[#FAFAFA] px-4 py-10">
+    <div className="flex min-h-dvh flex-col justify-between bg-[#FAFAFA] px-4 py-10">
       <div />
       <div className="mx-auto w-full max-w-[440px]">
         <div className="mb-6 flex items-center justify-between">
@@ -259,13 +259,13 @@ export function LoginForm() {
         </div>
 
         <Card>
-          <CardHeader className="space-y-3 pb-3">
+          <CardHeader className="space-y-3 pb-3.5">
             {mode !== "forgot" ? (
               <div className="grid grid-cols-2 gap-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-1">
                 <button
                   type="button"
                   onClick={() => switchMode("login")}
-                  className={`rounded px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`min-h-[34px] rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                     mode === "login"
                       ? "bg-[#1E3A8A] text-white"
                       : "text-[#475569] hover:text-[#0F172A]"
@@ -276,7 +276,7 @@ export function LoginForm() {
                 <button
                   type="button"
                   onClick={() => switchMode("register")}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`inline-flex min-h-[34px] items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                     mode === "register"
                       ? "bg-[#1E3A8A] text-white"
                       : "text-[#475569] hover:text-[#0F172A]"
@@ -290,27 +290,36 @@ export function LoginForm() {
               <button
                 type="button"
                 onClick={() => switchMode("login")}
-                className="inline-flex w-fit items-center gap-1.5 text-xs font-medium text-[#1E3A8A] hover:underline"
+                className="inline-flex w-fit items-center gap-1.5 rounded-md text-xs font-medium text-[#1E3A8A] hover:underline"
               >
                 <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                 <span>Quay lại đăng nhập</span>
               </button>
             )}
 
-            <CardTitle>
-              {mode === "login"
-                ? "Đăng nhập tài khoản"
-                : mode === "register"
-                  ? "Đăng ký tài khoản mới"
-                  : "Khôi phục mật khẩu"}
-            </CardTitle>
+            <div className="min-w-0">
+              <h1 className="break-words text-lg font-bold leading-snug tracking-[-0.015em] text-[#0F172A]">
+                {mode === "login"
+                  ? "Đăng nhập tài khoản"
+                  : mode === "register"
+                    ? "Đăng ký tài khoản mới"
+                    : "Khôi phục mật khẩu"}
+              </h1>
+              <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
+                {mode === "login"
+                  ? "Sử dụng tài khoản nhà trường để truy cập học liệu và bài thi THPT."
+                  : mode === "register"
+                    ? "Khởi tạo tài khoản học sinh hoặc giáo viên bộ môn theo chương trình GDPT 2018."
+                    : "Xác thực email nhà trường để đặt lại mật khẩu an toàn."}
+              </p>
+            </div>
           </CardHeader>
 
           <CardContent>
             {successNotice ? (
               <div
                 role="status"
-                className="mb-4 flex items-start gap-2 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-2.5 text-xs text-[#15803D]"
+                className="mb-4 flex items-start gap-2 rounded-md border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-2.5 text-xs text-[#047857]"
               >
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                 <span>{successNotice}</span>
@@ -354,7 +363,7 @@ export function LoginForm() {
                     </label>
                     <div className="relative">
                       <Mail
-                        className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#64748B]"
+                        className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
                         strokeWidth={1.5}
                         aria-hidden="true"
                       />
@@ -382,7 +391,7 @@ export function LoginForm() {
                     </label>
                     <div className="relative">
                       <Lock
-                        className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#64748B]"
+                        className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
                         strokeWidth={1.5}
                         aria-hidden="true"
                       />
@@ -405,7 +414,7 @@ export function LoginForm() {
                         type="button"
                         aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
                         onClick={() => setShowPassword((v) => !v)}
-                        className="absolute right-2.5 top-2 rounded p-0.5 text-[#64748B] hover:text-[#0F172A]"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#64748B] hover:text-[#0F172A]"
                       >
                         {showPassword ? (
                           <EyeOff className="h-4 w-4" strokeWidth={1.5} />
@@ -422,7 +431,7 @@ export function LoginForm() {
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <label
                       htmlFor="remember-me"
-                      className="flex cursor-pointer items-center gap-2 text-[#475569] select-none"
+                      className="flex cursor-pointer items-center gap-2 text-[#475569]"
                     >
                       <input
                         id="remember-me"
@@ -437,19 +446,19 @@ export function LoginForm() {
                     <button
                       type="button"
                       onClick={() => switchMode("forgot")}
-                      className="font-medium text-[#1E3A8A] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] rounded"
+                      className="rounded-md font-medium text-[#1E3A8A] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
                     >
                       Quên mật khẩu?
                     </button>
                   </div>
 
                   <Button type="submit" className="w-full" disabled={submitting}>
-                    {submitting ? "Đang xác thực..." : "Đăng nhập"}
+                    {submitting ? "Đang xác thực…" : "Đăng nhập"}
                   </Button>
                 </form>
 
                 <div className="mt-5 border-t border-[#E2E8F0] pt-4">
-                  <p className="mb-2 text-[11px] font-medium text-[#64748B]">Tài khoản mẫu (dữ liệu seed):</p>
+                  <p className="mb-2 text-xs font-medium text-[#64748B]">Tài khoản mẫu (dữ liệu seed):</p>
                   <div className="grid grid-cols-2 gap-2">
                     <Button
                       type="button"
@@ -516,7 +525,7 @@ export function LoginForm() {
                   </label>
                   <div className="relative">
                     <UserRound
-                      className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#64748B]"
+                      className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />
@@ -537,7 +546,7 @@ export function LoginForm() {
                   </label>
                   <div className="relative">
                     <Mail
-                      className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#64748B]"
+                      className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />
@@ -554,7 +563,7 @@ export function LoginForm() {
                 </div>
 
                 {regRole === "student" ? (
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <div>
                       <label htmlFor="reg-grade" className="mb-1 block text-xs font-medium text-[#0F172A]">
                         Khối lớp
@@ -601,7 +610,7 @@ export function LoginForm() {
                     </div>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     <div>
                       <label htmlFor="reg-faculty" className="mb-1 block text-xs font-medium text-[#0F172A]">
                         Tổ chuyên môn
@@ -635,7 +644,7 @@ export function LoginForm() {
                   </label>
                   <div className="relative">
                     <Lock
-                      className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#64748B]"
+                      className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />
@@ -652,7 +661,7 @@ export function LoginForm() {
                       type="button"
                       aria-label={showRegPassword ? "Ẩn mật khẩu đăng ký" : "Hiện mật khẩu đăng ký"}
                       onClick={() => setShowRegPassword((v) => !v)}
-                      className="absolute right-2.5 top-2 rounded p-0.5 text-[#64748B] hover:text-[#0F172A]"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#64748B] hover:text-[#0F172A]"
                     >
                       {showRegPassword ? (
                         <EyeOff className="h-4 w-4" strokeWidth={1.5} />
@@ -692,7 +701,7 @@ export function LoginForm() {
                   </label>
                   <div className="relative">
                     <Mail
-                      className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#64748B]"
+                      className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />
@@ -719,7 +728,7 @@ export function LoginForm() {
                   >
                     <p>{fgMessage}</p>
                     {fgIssuedToken ? (
-                      <p className="mt-1.5 break-all rounded border border-[#DBEAFE] bg-[#FFFFFF] p-2 font-mono-num text-[11px] text-[#0F172A]">
+                      <p className="mt-1.5 break-all rounded-md border border-[#BFDBFE] bg-[#FFFFFF] p-2 font-mono-num text-xs text-[#0F172A]">
                         Mã xác nhận: {fgIssuedToken}
                       </p>
                     ) : null}
@@ -732,7 +741,7 @@ export function LoginForm() {
                   </label>
                   <div className="relative">
                     <KeyRound
-                      className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#64748B]"
+                      className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />
@@ -742,7 +751,7 @@ export function LoginForm() {
                       value={fgToken}
                       onChange={(e) => setFgToken(e.target.value)}
                       placeholder="Dán mã khôi phục từ email"
-                      className="pl-9 font-mono-num text-xs"
+                      className="pl-9 font-mono-num sm:text-xs"
                     />
                   </div>
                 </div>
@@ -793,8 +802,10 @@ export function LoginForm() {
           </CardContent>
         </Card>
       </div>
-      <footer className="mt-8 text-center text-xs text-[#64748B]">
-        <p>© 2026 NK LEARNING · Nền tảng Học tập &amp; Luyện thi THPT GDPT 2018 · Hỗ trợ: hotro@nklearning.edu.vn</p>
+      <footer className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-xs text-[#64748B]">
+        <span>© 2026 NK LEARNING</span>
+        <span>Nền tảng Học tập &amp; Luyện thi THPT GDPT 2018</span>
+        <span>Hỗ trợ: hotro@nklearning.edu.vn</span>
       </footer>
     </div>
   );

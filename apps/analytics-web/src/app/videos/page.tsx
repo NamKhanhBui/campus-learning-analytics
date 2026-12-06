@@ -21,6 +21,7 @@ import {
   CardHeader,
   CardTitle,
   EmptyState,
+  PageHeader,
   Select,
   Skeleton,
 } from "@/components/ui/primitives";
@@ -89,13 +90,11 @@ export default function VideoAnalyticsPage() {
 
   return (
     <AnalyticsShell title="Phân tích Video bài giảng">
-      <div className="mx-auto max-w-7xl space-y-5">
-        <div>
-          <h1 className="text-lg font-semibold text-[#0F172A]">Phân tích Video bài giảng</h1>
-          <p className="mt-0.5 text-xs text-[#64748B]">
-            So sánh Thời gian xem thực tế (Watch Time) và Độ phủ nội dung (Content Coverage tối đa 100.00%).
-          </p>
-        </div>
+      <div className="mx-auto max-w-7xl space-y-6">
+        <PageHeader
+          title="Phân tích Video bài giảng"
+          description="So sánh Thời gian xem thực tế (Watch Time) và Độ phủ nội dung (Content Coverage tối đa 100.00%)."
+        />
 
         {error ? (
           <div role="alert" className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs text-[#B91C1C]">
@@ -120,22 +119,22 @@ export default function VideoAnalyticsPage() {
               <CardHeader>
                 <CardTitle>Watch Time vs Content Coverage theo Bài giảng</CardTitle>
               </CardHeader>
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto overscroll-x-contain">
                 <table className="w-full border-collapse text-left text-sm">
-                  <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold uppercase tracking-wide text-[#475569]">
+                  <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold text-[#475569]">
                     <tr>
-                      <th className="px-4 py-2.5">Mã bài giảng</th>
-                      <th className="px-4 py-2.5">Môn học</th>
-                      <th className="px-4 py-2.5 text-right">Thời lượng (s)</th>
-                      <th className="px-4 py-2.5 text-right">Học sinh xem</th>
-                      <th className="px-4 py-2.5 text-right">Watch Time TB (s)</th>
-                      <th className="px-4 py-2.5 text-right">Content Coverage TB (%)</th>
-                      <th className="px-4 py-2.5 text-right">Coverage cao nhất (%)</th>
+                      <th scope="col" className="whitespace-nowrap px-4 py-2.5">Mã bài giảng</th>
+                      <th scope="col" className="whitespace-nowrap px-4 py-2.5">Môn học</th>
+                      <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Thời lượng (s)</th>
+                      <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Học sinh xem</th>
+                      <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Watch Time TB (s)</th>
+                      <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Content Coverage TB (%)</th>
+                      <th scope="col" className="whitespace-nowrap px-4 py-2.5 text-right">Coverage cao nhất (%)</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E2E8F0]">
                     {lessons.map((row) => (
-                      <tr key={row.lesson_id} className="hover:bg-[#FAFAFA]">
+                      <tr key={row.lesson_id} className="transition-colors hover:bg-[#F8FAFC]">
                         <td className="px-4 py-2.5 font-mono-num text-xs font-semibold text-[#1E3A8A]">
                           {row.lesson_id}
                         </td>
@@ -171,7 +170,7 @@ export default function VideoAnalyticsPage() {
                     Mỗi cột biểu thị số lượt phát qua phân đoạn 10% thời lượng của bài giảng.
                   </p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                   {peakSegmentIdx >= 0 ? (
                     <Badge variant="navy" className="font-mono-num">
                       Đoạn xem nhiều nhất: {peakSegmentIdx * 10}–{(peakSegmentIdx + 1) * 10}%
@@ -181,6 +180,7 @@ export default function VideoAnalyticsPage() {
                     aria-label="Chọn bài giảng video"
                     value={selectedLessonId}
                     onChange={(e) => setSelectedLessonId(e.target.value)}
+                    className="w-full sm:w-auto"
                   >
                     {lessons.map((l) => (
                       <option key={l.lesson_id} value={l.lesson_id}>

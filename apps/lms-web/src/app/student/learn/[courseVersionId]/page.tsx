@@ -178,26 +178,27 @@ function LearnCourseContent({ courseVersionId }: { courseVersionId: string }) {
           }
         />
       ) : (
-        <div className="mx-auto max-w-7xl space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-4 py-3">
-            <div>
-              <div className="flex items-center gap-2">
+        <div className="mx-auto max-w-7xl space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-4 py-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:px-5">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="font-mono-num text-xs font-semibold text-[#1E3A8A]">
                   {tree.course.course_id}
                 </span>
-                <span className="text-xs text-[#64748B]">·</span>
                 <span className="text-xs text-[#64748B]">{tree.version.version_label}</span>
               </div>
-              <h1 className="mt-0.5 text-base font-semibold text-[#0F172A]">{tree.course.course_name}</h1>
+              <h1 className="mt-1 break-words text-lg font-bold leading-snug tracking-[-0.015em] text-[#0F172A]">
+                {tree.course.course_name}
+              </h1>
             </div>
-            <Badge variant="neutral" className="font-mono-num">
+            <Badge variant="neutral" className="shrink-0 font-mono-num">
               {allLessons.filter((l) => l.progress_status === "completed").length}/{allLessons.length} bài đã xong
             </Badge>
           </div>
 
           {/* 70/30 Split Workspace */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-8">
+            <div className="min-w-0 space-y-4 lg:col-span-8">
               {!activeLesson ? (
                 <EmptyState
                   title="Chưa có bài học"
@@ -206,10 +207,10 @@ function LearnCourseContent({ courseVersionId }: { courseVersionId: string }) {
               ) : (
                 <>
                   <Card>
-                    <CardHeader className="flex flex-row items-center justify-between gap-2">
-                      <div>
-                        <CardTitle>{activeLesson.title}</CardTitle>
-                        <p className="mt-0.5 font-mono-num text-xs text-[#64748B]">
+                    <CardHeader className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <CardTitle className="break-words">{activeLesson.title}</CardTitle>
+                        <p className="mt-0.5 break-all font-mono-num text-xs text-[#64748B]">
                           {activeLesson.lesson_id} · {activeLesson.is_mandatory ? "Bài bắt buộc" : "Tự chọn"}
                         </p>
                       </div>
@@ -249,7 +250,7 @@ function LearnCourseContent({ courseVersionId }: { courseVersionId: string }) {
                               Hệ thống chỉ ghi nhận sự kiện câu trả lời khi bạn nhấn nút Nộp bài.
                             </p>
                           </div>
-                          <div className="grid grid-cols-3 gap-3 text-xs">
+                          <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
                             <div className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-3">
                               <p className="text-[#64748B]">Thời gian làm bài</p>
                               <p className="mt-1 font-mono-num font-semibold text-[#0F172A]">
@@ -271,7 +272,7 @@ function LearnCourseContent({ courseVersionId }: { courseVersionId: string }) {
                           </div>
                           <Link
                             href={`/student/quiz/${encodeURIComponent(activeLesson.quiz.quiz_id)}?enrollmentId=${encodeURIComponent(enrollmentId)}&versionId=${encodeURIComponent(tree.version.course_version_id)}`}
-                            className="inline-flex h-9 items-center justify-center rounded-md bg-[#1E3A8A] px-4 text-xs font-medium text-white hover:bg-[#1E40AF]"
+                            className="inline-flex min-h-[40px] items-center justify-center rounded-md bg-[#1E3A8A] px-4 text-xs font-medium text-white transition-[background-color,transform] duration-150 ease-out hover:bg-[#1E40AF] active:scale-[0.96] sm:min-h-[36px]"
                           >
                             Bắt đầu làm bài kiểm tra
                           </Link>
@@ -299,7 +300,7 @@ function LearnCourseContent({ courseVersionId }: { courseVersionId: string }) {
             </div>
 
             {/* Right 30% Module / Lesson Tree */}
-            <aside className="lg:col-span-4">
+            <aside className="min-w-0 lg:col-span-4">
               <Card>
                 <CardHeader>
                   <CardTitle>Chương & Bài học</CardTitle>

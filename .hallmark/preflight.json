@@ -1,0 +1,21 @@
+{
+  "scanned": "2026-12-03",
+  "findings": {
+    "fonts": "Be Vietnam Pro (--font-sans) + JetBrains Mono (--font-mono) via next/font/google (apps/lms-web/src/app/layout.tsx:6-18)",
+    "palette": "#FAFAFA canvas, #FFFFFF surface, #E2E8F0 border, #0F172A/#475569/#64748B ink, #1E3A8A accent (apps/lms-web/tailwind.config.ts:11-33; .antigravity/rules.md:64-71)",
+    "motion": "none installed; CSS transitions only (apps/lms-web/package.json:12-20)",
+    "spacing": "Tailwind CSS 3.4 default scale + rounded-md 6px (apps/lms-web/tailwind.config.ts:38-40)",
+    "framework": "Next.js 15.1.6 App Router + React 19 + lucide-react 0.468 (apps/lms-web/package.json:12-20; Node/npm absent on host)"
+  },
+  "preserve": [
+    "Be Vietnam Pro + JetBrains Mono (tabular-nums)",
+    "Light palette (#FAFAFA / #FFFFFF / #E2E8F0 / #0F172A / #1E3A8A)",
+    "Mandatory .antigravity/rules.md constraints (no gradients, no emojis, no rounded-2xl/3xl, no heavy shadows, lucide-react strokeWidth=1.5)",
+    "Existing NK LEARNING logo (NkBrandLogo), auth routes (/login, /student/*), and instructor portal (/instructor/*)"
+  ],
+  "introduce": [
+    "CSS design tokens (:root semantic variables) in globals.css + overflow-x: clip + reduced-motion fallback",
+    "Dedicated public homepage on / with interactive Subject Selector (Grades 10/11/12) and Exam Prep Roadmap (GDPT 2018 & THPT QG 2025)",
+    "Hallmark layout cadence, typographic hierarchy, focus-visible ring, and ~80-word/screen discipline"
+  ]
+}

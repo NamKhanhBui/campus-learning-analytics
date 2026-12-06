@@ -53,6 +53,11 @@ def test_new_exam_2025_and_video_ui_files_exist_and_follow_design_rules() -> Non
         web_src / "components" / "instructor" / "video-checkpoint-panel.tsx",
         web_src / "components" / "layout" / "user-profile-modal.tsx",
         web_src / "components" / "auth" / "login-form.tsx",
+        web_src / "components" / "ui" / "page-header.tsx",
+        web_src / "components" / "home" / "nk-homepage.tsx",
+        web_src / "components" / "home" / "home-data.ts",
+        web_src / "components" / "home" / "home.css",
+        web_src / "app" / "page.tsx",
         web_src / "lib" / "use-exam-proctoring.ts",
         web_src / "app" / "student" / "practice" / "page.tsx",
         web_src / "app" / "student" / "mock-exams" / "page.tsx",
@@ -120,10 +125,86 @@ def test_new_exam_2025_and_video_ui_files_exist_and_follow_design_rules() -> Non
     inst_students_tsx = (web_src / "app" / "instructor" / "students" / "page.tsx").read_text(encoding="utf-8")
     assert "userId" in inst_students_tsx
 
+    # Verify Hallmark THPT Homepage: tokens, overflow-x: clip, subject picker & exam roadmap
+    globals_css = (web_src / "app" / "globals.css").read_text(encoding="utf-8")
+    assert globals_css.lstrip().startswith("/* Hallmark")
+    assert "overflow-x: clip;" in globals_css
+    assert "scroll-padding-top:" in globals_css
+    assert "prefers-reduced-motion: reduce" in globals_css
+    assert ":focus-visible" in globals_css
+
+    input_tsx = (web_src / "components" / "ui" / "input.tsx").read_text(encoding="utf-8")
+    assert "text-base" in input_tsx and "sm:text-sm" in input_tsx
+    renderer_tsx = (web_src / "components" / "exam" / "question-renderer-2025.tsx").read_text(encoding="utf-8")
+    assert "overflow-x-auto" in renderer_tsx
+    assert "overscroll-contain" in app_shell
+    assert "overscroll-contain" in profile_modal_tsx
+
+    home_tsx = (web_src / "components" / "home" / "nk-homepage.tsx").read_text(encoding="utf-8")
+    home_css = (web_src / "components" / "home" / "home.css").read_text(encoding="utf-8")
+    assert "transition: all" not in home_css
+    assert "Khối 10" not in home_css
+    assert "#chon-mon" in home_tsx
+    assert "#lo-trinh" in home_tsx
+    assert "#cau-truc-2025" in home_tsx
+    assert "Chọn khối lớp và môn học" in home_tsx
+    assert "Lộ trình ôn thi ba chặng" in home_tsx
+    assert 'data-slot="hero"' in home_tsx
+    assert re.findall(r"#[0-9a-fA-F]{3,8}", home_tsx) == []
+    assert re.findall(r"#[0-9a-fA-F]{3,8}", home_css) == []
+    assert "·" not in home_tsx
+
     grades_tsx = (web_src / "app" / "instructor" / "grades" / "page.tsx").read_text(encoding="utf-8")
     assert "/portal/instructor/gradebook" in grades_tsx
     assert "Làm mới ngay" in grades_tsx
     assert "15000" in grades_tsx
+    assert "#15803D" not in grades_tsx
+
+    # Cross-page design tokens, color hygiene & PageHeader unification across Student + Instructor portals
+    globals_lower = globals_css.lower()
+    for required_token in (
+        "--color-accent: #1e3a8a;",
+        "--color-accent-border: #bfdbfe;",
+        "--color-success: #047857;",
+        "--color-success-bg: #ecfdf5;",
+        "--color-success-border: #a7f3d0;",
+        "--color-warning: #b45309;",
+        "--color-warning-border: #fde68a;",
+        "--color-danger: #b91c1c;",
+        "--color-danger-border: #fecaca;",
+        "--shadow-card:",
+    ):
+        assert required_token in globals_lower, f"Missing :root token '{required_token}' in lms-web/globals.css"
+
+    for fpath in web_src.rglob("*.tsx"):
+        txt = fpath.read_text(encoding="utf-8")
+        lower_txt = txt.lower()
+        for off_green in ("#15803d", "#f0fdf4", "#bbf7d0", "#065f46"):
+            assert off_green not in lower_txt, f"Off-token green '{off_green}' in {fpath}"
+        assert "uppercase tracking-wide" not in txt, f"Tracked-caps class in {fpath}"
+        assert "transition-all" not in txt, f"transition-all in {fpath}"
+
+    for rel_page in (
+        "app/student/courses/page.tsx",
+        "app/student/practice/page.tsx",
+        "app/student/mock-exams/page.tsx",
+        "app/instructor/curriculum/page.tsx",
+        "app/instructor/exams/page.tsx",
+        "app/instructor/grades/page.tsx",
+        "app/instructor/students/page.tsx",
+    ):
+        p_txt = (web_src / rel_page).read_text(encoding="utf-8")
+        assert "<PageHeader" in p_txt, f"Missing PageHeader in {rel_page}"
+        assert "max-w-7xl space-y-6" in p_txt, f"Expected max-w-7xl space-y-6 container in {rel_page}"
+
+    for focused_page in (
+        "app/student/learn/[courseVersionId]/page.tsx",
+        "app/student/mock-exams/[sessionId]/page.tsx",
+        "app/student/quiz/[quizId]/page.tsx",
+    ):
+        f_txt = (web_src / focused_page).read_text(encoding="utf-8")
+        assert "<h1" in f_txt, f"Missing semantic <h1> in {focused_page}"
+        assert "max-w-7xl" in f_txt, f"Expected max-w-7xl container in {focused_page}"
 
     # Verify Practice Arena supports module/lesson filtering, 4 difficulty levels, and instant auto-check
     practice_tsx = (web_src / "app" / "student" / "practice" / "page.tsx").read_text(encoding="utf-8")

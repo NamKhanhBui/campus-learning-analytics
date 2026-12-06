@@ -134,20 +134,23 @@ export function UserProfileModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-md border border-[#E2E8F0] bg-[#FFFFFF]"
+        className="max-h-[90dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-md border border-[#E2E8F0] bg-[#FFFFFF] shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
         <div className="flex items-start justify-between gap-3 border-b border-[#E2E8F0] px-5 py-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#CBD5E1] bg-[#EFF6FF] text-[#1E3A8A]">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#BFDBFE] bg-[#EFF6FF] text-[#1E3A8A]">
               <UserRound className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <h2 id="profile-modal-title" className="truncate text-base font-semibold text-[#0F172A]">
+              <h2
+                id="profile-modal-title"
+                className="truncate text-base font-bold leading-snug tracking-[-0.015em] text-[#0F172A]"
+              >
                 {user.full_name}
               </h2>
-              <p className="truncate font-mono-num text-xs text-[#64748B]">{user.email}</p>
+              <p className="truncate font-mono-num text-xs text-[#475569]">{user.email}</p>
             </div>
           </div>
           <button
@@ -208,16 +211,16 @@ export function UserProfileModal({
               </div>
 
               <dl className="divide-y divide-[#E2E8F0] rounded-md border border-[#E2E8F0] bg-[#FFFFFF]">
-                <div className="flex items-center justify-between gap-4 px-3.5 py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 sm:gap-4">
                   <dt className="text-[#64748B]">Họ và tên</dt>
                   <dd className="font-medium text-[#0F172A]">{user.full_name}</dd>
                 </div>
-                <div className="flex items-center justify-between gap-4 px-3.5 py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 sm:gap-4">
                   <dt className="flex items-center gap-1.5 text-[#64748B]">
                     <Mail className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                     <span>Email tài khoản</span>
                   </dt>
-                  <dd className="font-mono-num text-[#0F172A]">{user.email}</dd>
+                  <dd className="break-all font-mono-num text-[#0F172A]">{user.email}</dd>
                 </div>
 
                 {user.student_profile ? (
@@ -231,7 +234,7 @@ export function UserProfileModal({
                     <div className="flex items-center justify-between gap-4 px-3.5 py-2.5">
                       <dt className="text-[#64748B]">Lớp / Khóa</dt>
                       <dd className="font-mono-num text-[#0F172A]">
-                        Lớp {user.student_profile.class_name} · {user.student_profile.cohort}
+                        Lớp {user.student_profile.class_name} ({user.student_profile.cohort})
                       </dd>
                     </div>
                     <div className="flex items-center justify-between gap-4 px-3.5 py-2.5">
@@ -299,7 +302,7 @@ export function UserProfileModal({
               {pwSuccess ? (
                 <div
                   role="status"
-                  className="flex items-center gap-2 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-2 text-xs text-[#15803D]"
+                  className="flex items-center gap-2 rounded-md border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-2 text-xs text-[#047857]"
                 >
                   <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                   <span>{pwSuccess}</span>
@@ -312,7 +315,7 @@ export function UserProfileModal({
                 </label>
                 <div className="relative">
                   <Lock
-                    className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#64748B]"
+                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />
@@ -329,7 +332,7 @@ export function UserProfileModal({
                     type="button"
                     aria-label={showCurrent ? "Ẩn mật khẩu hiện tại" : "Hiện mật khẩu hiện tại"}
                     onClick={() => setShowCurrent((v) => !v)}
-                    className="absolute right-2.5 top-2 rounded p-0.5 text-[#64748B] hover:text-[#0F172A]"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#64748B] hover:text-[#0F172A]"
                   >
                     {showCurrent ? (
                       <EyeOff className="h-4 w-4" strokeWidth={1.5} />
@@ -346,7 +349,7 @@ export function UserProfileModal({
                 </label>
                 <div className="relative">
                   <KeyRound
-                    className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#64748B]"
+                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />
@@ -363,7 +366,7 @@ export function UserProfileModal({
                     type="button"
                     aria-label={showNew ? "Ẩn mật khẩu mới" : "Hiện mật khẩu mới"}
                     onClick={() => setShowNew((v) => !v)}
-                    className="absolute right-2.5 top-2 rounded p-0.5 text-[#64748B] hover:text-[#0F172A]"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#64748B] hover:text-[#0F172A]"
                   >
                     {showNew ? (
                       <EyeOff className="h-4 w-4" strokeWidth={1.5} />
